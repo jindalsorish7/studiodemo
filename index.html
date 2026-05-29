@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SJ Pixel Palette — Luxury Photography Studio</title>
+<meta name="description" content="SJ Pixel Palette — Luxury Wedding, Portrait, Fashion, Nature, Wildlife & Astrophotography Studio. Where moments become eternal.">
+<meta property="og:title" content="SJ Pixel Palette — Luxury Photography Studio">
+<meta property="og:description" content="Where moments become eternal. Luxury Wedding & Fine Art Photography across India.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #B8952A;
+  --gold-light: #D4AF5A;
+  --gold-hover: #9A7A1F;
+  --gold-pale: rgba(184,149,42,0.12);
+  --ivory: #FDFAF4;
+  --white: #FFFFFF;
+  --surface: #F5F0E8;
+  --surface-2: #EDE8DC;
+  --text-primary: #1A1612;
+  --text-secondary: #6B5F4E;
+  --text-light: #9A8F7E;
+  --accent: #8B1A1A;
+  --border: #E0D8CA;
+  --dark: #1A1612;
+  --dark-2: #231E19;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'Jost', sans-serif; background: var(--ivory); color: var(--text-primary); overflow-x: hidden; cursor: none; }
+body.loading { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: none; font-family: 'Jost', sans-serif; border: none; background: none; }
+input, textarea, select { font-family: 'Jost', sans-serif; }
+ul { list-style: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-hover); }
+
+#cursor { position: fixed; width: 12px; height: 12px; background: var(--text-primary); border-radius: 50%; pointer-events: none; z-index: 99999; transition: transform 0.15s var(--transition), opacity 0.3s; transform: translate(-50%, -50%); mix-blend-mode: multiply; }
+#cursor-trail { position: fixed; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 99998; transition: transform 0.35s var(--transition), opacity 0.3s; transform: translate(-50%, -50%); opacity: 0.7; }
+
+/* LOADING */
+#loading-screen { position: fixed; inset: 0; background: var(--ivory); z-index: 99997; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s var(--transition), visibility 0.8s; }
+#loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-logo { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 300; letter-spacing: 0.35em; color: var(--gold); opacity: 0; transform: translateY(20px); animation: loadFadeUp 0.8s var(--transition) 0.2s forwards; }
+.loading-tagline { font-size: 0.72rem; letter-spacing: 0.25em; color: var(--text-light); text-transform: uppercase; margin-top: 0.75rem; opacity: 0; animation: loadFadeUp 0.8s var(--transition) 0.5s forwards; }
+.loading-line-wrap { margin-top: 2.5rem; width: 200px; height: 1px; background: var(--border); overflow: hidden; opacity: 0; animation: loadFadeUp 0.6s var(--transition) 0.7s forwards; }
+.loading-line-inner { height: 100%; background: var(--gold); width: 0; animation: lineGrow 1.2s var(--transition) 0.9s forwards; }
+@keyframes lineGrow { to { width: 100%; } }
+@keyframes loadFadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* LANGUAGE SWITCHER */
+#lang-switcher {
+  position: fixed;
+  top: 0; right: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--gold);
+  padding: 0;
+  overflow: hidden;
+}
+.lang-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background: transparent;
+  cursor: none;
+  transition: color 0.3s, background 0.3s;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+.lang-btn:last-child { border-right: none; }
+.lang-btn.active { color: var(--white); background: var(--gold-hover); font-weight: 600; }
+.lang-btn:hover:not(.active) { color: var(--white); }
+
+/* NAVBAR */
+#navbar { position: fixed; top: 24px; left: 0; right: 0; z-index: 1000; padding: 1.5rem 4rem; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s var(--transition), padding 0.4s, box-shadow 0.4s, top 0.4s; }
+#navbar.scrolled { background: rgba(255,255,255,0.97); padding: 1rem 4rem; box-shadow: 0 1px 0 var(--border), 0 4px 24px rgba(0,0,0,0.06); backdrop-filter: blur(10px); top: 0; }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; line-height: 1; }
+.nav-logo span { display: block; font-size: 0.55rem; font-family: 'Jost', sans-serif; font-weight: 300; letter-spacing: 0.35em; color: var(--text-light); margin-top: 0.15rem; }
+#navbar:not(.scrolled) .nav-logo span { color: rgba(255,255,255,0.5); }
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a { font-family: 'Jost', sans-serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); position: relative; transition: color 0.3s; }
+#navbar:not(.scrolled) .nav-links a { color: var(--white); }
+.nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.35s var(--transition); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover { color: var(--gold); }
+#navbar:not(.scrolled) .nav-links a:hover { color: var(--gold-light); }
+#navbar:not(.scrolled) .nav-links a::after { background: var(--gold-light); }
+.nav-icons { display: flex; align-items: center; gap: 1rem; margin-left: 1.5rem; padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.25); }
+#navbar.scrolled .nav-icons { border-left-color: var(--border); }
+.nav-icon-btn { color: var(--gold-light); transition: color 0.3s, transform 0.3s; display: flex; align-items: center; }
+#navbar.scrolled .nav-icon-btn { color: var(--gold); }
+.nav-icon-btn:hover { color: var(--gold); transform: scale(1.1); }
+.nav-icon-btn svg { width: 20px; height: 20px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: transform 0.35s var(--transition), opacity 0.3s; }
+#navbar.scrolled .hamburger span { background: var(--text-primary); }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+#mobile-menu { position: fixed; inset: 0; background: var(--white); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--transition), visibility 0.4s; }
+#mobile-menu.open { opacity: 1; visibility: visible; }
+#mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 400; color: var(--text-primary); letter-spacing: 0.1em; transition: color 0.3s; }
+#mobile-menu a:hover { color: var(--gold); }
+.mobile-lang-row { display: flex; gap: 1rem; margin-top: 1rem; }
+.mobile-lang-btn { font-size: 0.75rem; letter-spacing: 0.15em; padding: 0.4rem 1rem; border: 1px solid var(--border); color: var(--text-secondary); cursor: none; transition: all 0.3s; }
+.mobile-lang-btn.active { background: var(--gold); color: var(--white); border-color: var(--gold); }
+.mobile-menu-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; color: var(--text-primary); cursor: none; padding: 0.5rem; }
+
+/* HERO */
+#hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hero-bg { position: absolute; inset: -20%; background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80'); background-size: cover; background-position: center 30%; will-change: transform; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,8,6,0.35) 0%, rgba(10,8,6,0.18) 40%, rgba(10,8,6,0.55) 100%); }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 0 2rem; max-width: 1100px; }
+.hero-eyebrow { font-size: 0.72rem; font-weight: 300; letter-spacing: 0.5em; color: var(--gold-light); text-transform: uppercase; margin-bottom: 2rem; opacity: 0; transform: translateY(20px); }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8.5vw, 9rem); font-weight: 300; line-height: 0.95; letter-spacing: 0.06em; color: var(--white); opacity: 0; transform: translateY(30px); }
+.hero-title .line2 { font-style: italic; color: rgba(255,255,255,0.9); }
+.hero-subtitle { font-size: 0.8rem; font-weight: 300; letter-spacing: 0.35em; color: var(--gold-light); text-transform: uppercase; margin-top: 2rem; margin-bottom: 3rem; opacity: 0; transform: translateY(20px); }
+.hero-ctas { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; opacity: 0; transform: translateY(20px); }
+.btn-gold { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 2.5rem; background: var(--gold); color: var(--white); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; border: 1.5px solid var(--gold); transition: background 0.35s var(--transition), color 0.35s, transform 0.2s; position: relative; overflow: hidden; }
+.btn-gold::before { content: ''; position: absolute; inset: 0; background: var(--gold-hover); transform: translateX(-100%); transition: transform 0.4s var(--transition); }
+.btn-gold:hover::before { transform: translateX(0); }
+.btn-gold span { position: relative; z-index: 1; }
+.btn-outline { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 2.5rem; background: transparent; color: var(--white); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,0.6); transition: border-color 0.35s, background 0.35s, color 0.35s, transform 0.2s; }
+.btn-outline:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+.hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; opacity: 0; animation: heroFadeIn 1s var(--transition) 1.8s forwards; }
+.hero-scroll-text { font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.hero-scroll-arrow { width: 20px; height: 20px; border-right: 1.5px solid var(--gold-light); border-bottom: 1.5px solid var(--gold-light); transform: rotate(45deg); animation: scrollBounce 1.8s ease-in-out infinite; }
+@keyframes scrollBounce { 0%, 100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(6px); } }
+@keyframes heroFadeIn { to { opacity: 1; transform: translate(-50%, 0); } }
+.hero-animate { animation: fadeUpIn 0.9s var(--transition) forwards; }
+@keyframes fadeUpIn { to { opacity: 1; transform: translateY(0); } }
+
+/* SECTIONS COMMON */
+.section-eyebrow { font-size: 0.68rem; font-weight: 400; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4.5vw, 4rem); font-weight: 400; line-height: 1.1; color: var(--text-primary); }
+.gold-rule { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem 0; }
+.gold-rule.center { margin: 1.5rem auto; }
+.fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--transition), transform 0.8s var(--transition); }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+.fade-up-delay-4 { transition-delay: 0.4s; }
+.fade-up-delay-5 { transition-delay: 0.5s; }
+.fade-up-delay-6 { transition-delay: 0.6s; }
+
+/* ABOUT */
+#about { background: var(--ivory); padding: 8rem 4rem; overflow: hidden; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; max-width: 1300px; margin: 0 auto; align-items: center; }
+.about-image-frame { position: relative; overflow: hidden; }
+.about-image-frame::before { content: ''; position: absolute; top: -20px; left: -20px; width: calc(100% - 40px); height: calc(100% - 40px); border: 1px solid var(--gold); z-index: 0; opacity: 0.4; }
+.about-image-frame img { width: 100%; height: 600px; object-fit: cover; position: relative; z-index: 1; filter: brightness(0.97) sepia(0.08); transition: transform 0.7s var(--transition); }
+.about-image-frame:hover img { transform: scale(1.03); }
+.about-content { padding-left: 3rem; border-left: 1px solid var(--border); position: relative; }
+.about-content::before { content: ''; position: absolute; left: -2px; top: 0; height: 80px; width: 2px; background: var(--gold); }
+.about-body { font-size: 0.97rem; line-height: 1.9; color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 300; }
+.about-signature { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; font-style: italic; color: var(--gold); margin-top: 1.5rem; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+.stat-item { text-align: center; }
+.stat-number { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--gold); line-height: 1; display: block; }
+.stat-suffix { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold-light); }
+.stat-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); margin-top: 0.4rem; display: block; }
+
+/* SERVICES */
+#services { background: var(--surface); padding: 8rem 4rem; }
+.services-inner { max-width: 1300px; margin: 0 auto; }
+.services-header { text-align: center; margin-bottom: 5rem; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.service-card { background: var(--white); padding: 3rem 2.5rem; border-top: 3px solid var(--gold); position: relative; overflow: hidden; transition: box-shadow 0.4s var(--transition); transform-style: preserve-3d; will-change: transform; }
+.service-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(184,149,42,0.04) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s; }
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { box-shadow: 0 20px 60px rgba(184,149,42,0.15), 0 4px 20px rgba(0,0,0,0.08); }
+.service-card-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: 1rem; display: block; }
+.service-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 500; color: var(--text-primary); margin-bottom: 1rem; letter-spacing: 0.03em; }
+.service-card p { font-size: 0.88rem; line-height: 1.8; color: var(--text-secondary); font-weight: 300; }
+.service-card-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-weight: 500; transition: gap 0.3s; }
+.service-card-link:hover { gap: 0.9rem; }
+
+/* PORTFOLIO */
+#portfolio { background: var(--white); padding: 8rem 4rem; }
+.portfolio-inner { max-width: 1400px; margin: 0 auto; }
+.portfolio-header { text-align: center; margin-bottom: 4rem; }
+.portfolio-subtitle { font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--text-light); margin-top: 0.5rem; }
+.masonry-grid { column-count: 3; column-gap: 1.5rem; }
+.masonry-item { break-inside: avoid; margin-bottom: 1.5rem; position: relative; overflow: hidden; cursor: none; }
+.masonry-item img { width: 100%; display: block; transition: transform 0.7s var(--transition); filter: brightness(0.95); }
+.masonry-item:hover img { transform: scale(1.06); }
+.masonry-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,22,18,0.75) 0%, transparent 50%); opacity: 0; transition: opacity 0.5s var(--transition); display: flex; align-items: flex-end; padding: 1.5rem; }
+.masonry-item:hover .masonry-overlay { opacity: 1; }
+.masonry-caption { color: var(--white); transform: translateY(12px); transition: transform 0.4s var(--transition); }
+.masonry-item:hover .masonry-caption { transform: translateY(0); }
+.masonry-caption h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; font-style: italic; }
+.masonry-caption span { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-top: 0.2rem; display: block; }
+
+#lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(255,255,255,0.97); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--transition), visibility 0.4s; }
+#lightbox.open { opacity: 1; visibility: visible; }
+.lightbox-inner { position: relative; max-width: 90vw; max-height: 90vh; }
+.lightbox-inner img { max-width: 90vw; max-height: 85vh; object-fit: contain; box-shadow: 0 30px 100px rgba(0,0,0,0.2); }
+.lightbox-close { position: absolute; top: -3rem; right: 0; font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); cursor: none; font-weight: 300; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s; }
+.lightbox-close:hover { color: var(--gold); }
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border: 1px solid var(--border); background: var(--white); display: flex; align-items: center; justify-content: center; cursor: none; transition: border-color 0.3s, background 0.3s; }
+.lightbox-nav:hover { border-color: var(--gold); background: var(--gold-pale); }
+.lightbox-nav.prev { left: -70px; }
+.lightbox-nav.next { right: -70px; }
+.lightbox-nav svg { width: 20px; height: 20px; color: var(--text-secondary); }
+
+/* DATE AVAILABILITY */
+#availability {
+  background: var(--surface);
+  padding: 8rem 4rem;
+}
+.availability-inner { max-width: 1000px; margin: 0 auto; }
+.availability-header { text-align: center; margin-bottom: 4rem; }
+.avail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.cal-wrap {
+  background: var(--white);
+  padding: 2rem;
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 8px 40px rgba(184,149,42,0.1);
+}
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.cal-month-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+.cal-nav-btn {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: border-color 0.3s, background 0.3s;
+  color: var(--text-secondary);
+}
+.cal-nav-btn:hover { border-color: var(--gold); background: var(--gold-pale); color: var(--gold); }
+.cal-nav-btn svg { width: 16px; height: 16px; }
+.cal-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 0.5rem;
+}
+.cal-day-name {
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 0.4rem 0;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 300;
+  border-radius: 0;
+  cursor: none;
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+}
+.cal-cell.empty { pointer-events: none; }
+.cal-cell.booked {
+  background: rgba(184,149,42,0.15);
+  color: var(--gold-hover);
+  font-weight: 500;
+}
+.cal-cell.booked::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.cal-cell.available:hover {
+  background: var(--gold);
+  color: var(--white);
+  cursor: none;
+}
+.cal-cell.selected {
+  background: var(--gold);
+  color: var(--white);
+  font-weight: 600;
+}
+.cal-cell.today {
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+}
+.cal-cell.past {
+  color: var(--border);
+  pointer-events: none;
+}
+.cal-cell.available { cursor: none; }
+.cal-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.legend-dot.booked { background: var(--gold); }
+.legend-dot.available { background: var(--border); border: 1px solid var(--gold); }
+.legend-dot.today { background: transparent; border: 1.5px solid var(--gold); }
+
+.avail-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.avail-result-box {
+  background: var(--white);
+  padding: 2rem;
+  border-left: 3px solid var(--gold);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.avail-result-box h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+.avail-result-box p { font-size: 0.88rem; color: var(--text-secondary); font-weight: 300; line-height: 1.7; }
+.avail-result-box .status-avail { color: #2e7d32; font-weight: 500; }
+.avail-result-box .status-booked { color: var(--accent); font-weight: 500; }
+.avail-cta-wrap { display: flex; flex-direction: column; gap: 1rem; }
+.avail-cta-wrap .btn-gold { justify-content: center; }
+.avail-note {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  font-style: italic;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  text-align: center;
+}
+.booked-dates-list {
+  background: var(--white);
+  padding: 1.5rem;
+}
+.booked-dates-list h5 {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.booked-dates-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.booked-dates-list li {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 300;
+}
+.booked-dates-list li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.55rem;
+}
+
+/* NATURE */
+#nature { position: relative; background: var(--dark); padding: 8rem 4rem; overflow: hidden; }
+#starCanvas { position: absolute; inset: 0; pointer-events: none; }
+.nature-inner { position: relative; z-index: 2; max-width: 1300px; margin: 0 auto; }
+.nature-eyebrow { font-size: 0.68rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.nature-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300; color: var(--ivory); margin-bottom: 3.5rem; letter-spacing: 0.05em; }
+.nature-title em { font-style: italic; color: var(--gold-light); }
+.nature-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 3rem; }
+.nature-tab { font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.4); padding: 0.8rem 2rem 0.8rem 0; margin-right: 2rem; border-bottom: 2px solid transparent; transition: color 0.3s, border-color 0.3s; cursor: none; }
+.nature-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.nature-tab:hover:not(.active) { color: rgba(255,255,255,0.7); }
+.nature-panel { display: none; }
+.nature-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; animation: panelFade 0.5s var(--transition); }
+@keyframes panelFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.nature-panel-image { aspect-ratio: 16/9; overflow: hidden; }
+.nature-panel-image img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) saturate(1.1); transition: transform 0.8s var(--transition); }
+.nature-panel-image:hover img { transform: scale(1.04); }
+.nature-panel-image-secondary { aspect-ratio: 16/9; overflow: hidden; margin-top: 1rem; }
+.nature-panel-image-secondary img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+.nature-panel-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 400; color: var(--ivory); margin-bottom: 1rem; font-style: italic; }
+.nature-panel-content p { font-size: 0.92rem; line-height: 1.9; color: rgba(253,250,244,0.65); font-weight: 300; }
+.nature-caption { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-top: 1.5rem; display: block; }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--ivory); padding: 8rem 4rem; }
+.testimonials-inner { max-width: 1200px; margin: 0 auto; }
+.testimonials-header { text-align: center; margin-bottom: 4rem; }
+.testimonials-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.testimonial-card { background: var(--white); padding: 2.5rem; border: 1px solid var(--border); position: relative; transition: box-shadow 0.4s; }
+.testimonial-card::before { content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 8rem; font-weight: 300; color: var(--gold-pale); position: absolute; top: -1rem; left: 1.5rem; line-height: 1; }
+.testimonial-card:hover { box-shadow: 0 10px 40px rgba(184,149,42,0.1); }
+.testimonial-stars { display: flex; gap: 0.3rem; margin-bottom: 1.5rem; }
+.testimonial-stars span { color: var(--gold); font-size: 0.9rem; }
+.testimonial-quote { font-size: 0.92rem; font-style: italic; line-height: 1.85; color: var(--text-secondary); font-weight: 300; margin-bottom: 1.5rem; }
+.testimonial-author { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+.testimonial-author-img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; filter: grayscale(0.2); }
+.testimonial-author-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 500; color: var(--text-primary); display: block; }
+.testimonial-author-detail { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); }
+.testimonial-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 3rem; }
+.testimonial-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); cursor: none; transition: background 0.3s, transform 0.3s; }
+.testimonial-dot.active { background: var(--gold); transform: scale(1.3); }
+
+/* PACKAGES */
+#packages { background: var(--surface); padding: 8rem 4rem; }
+.packages-inner { max-width: 1300px; margin: 0 auto; }
+.packages-header { text-align: center; margin-bottom: 5rem; }
+.packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; align-items: start; }
+.package-card { background: var(--white); position: relative; overflow: hidden; transition: box-shadow 0.4s var(--transition), transform 0.4s var(--transition); }
+.package-card:hover { box-shadow: 0 20px 60px rgba(184,149,42,0.12); transform: translateY(-8px); }
+.package-top-bar { height: 4px; background: var(--border); }
+.package-card.featured .package-top-bar { background: var(--gold); }
+.package-body { padding: 2.5rem; }
+.package-badge { display: inline-block; background: var(--gold); color: var(--white); font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.3rem 0.8rem; margin-bottom: 1rem; font-weight: 500; }
+.package-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: var(--text-primary); letter-spacing: 0.1em; display: block; }
+.package-price { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); display: block; margin: 1rem 0; line-height: 1; }
+.package-price-sub { font-size: 0.75rem; color: var(--text-light); letter-spacing: 0.1em; }
+.package-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+.package-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+.package-features li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.86rem; color: var(--text-secondary); font-weight: 300; line-height: 1.5; }
+.package-features li::before { content: '✦'; color: var(--gold); font-size: 0.6rem; margin-top: 0.2rem; flex-shrink: 0; }
+.package-btn { width: 100%; padding: 1rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; cursor: none; transition: background 0.35s var(--transition), color 0.35s, border-color 0.35s; display: block; }
+.package-btn-outlined { border: 1.5px solid var(--border); color: var(--text-secondary); background: transparent; }
+.package-btn-outlined:hover { border-color: var(--gold); color: var(--gold); }
+.package-btn-gold { background: var(--gold); color: var(--white); border: 1.5px solid var(--gold); }
+.package-btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+.package-card.featured { border: 1.5px solid var(--gold); box-shadow: 0 10px 40px rgba(184,149,42,0.15); }
+
+/* BOOKING */
+#booking { background: var(--white); padding: 8rem 4rem; }
+.booking-inner { max-width: 800px; margin: 0 auto; }
+.booking-header { text-align: center; margin-bottom: 4rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.form-group { position: relative; }
+.form-group.full { grid-column: 1 / -1; }
+.form-field { width: 100%; padding: 1.2rem 0 0.5rem 0; background: transparent; border: none; border-bottom: 1.5px solid var(--border); outline: none; font-size: 0.92rem; color: var(--text-primary); font-weight: 300; transition: border-color 0.35s; appearance: none; -webkit-appearance: none; }
+.form-field:focus { border-bottom-color: var(--gold); }
+.form-field:focus ~ .form-label, .form-field:not(:placeholder-shown) ~ .form-label, .form-field.has-value ~ .form-label { top: 0; font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em; }
+.form-label { position: absolute; top: 1.3rem; left: 0; font-size: 0.85rem; color: var(--text-light); letter-spacing: 0.08em; font-weight: 300; transition: top 0.3s var(--transition), font-size 0.3s, color 0.3s, letter-spacing 0.3s; pointer-events: none; text-transform: uppercase; }
+.form-field-line { position: absolute; bottom: 0; left: 0; height: 1.5px; width: 0; background: var(--gold); transition: width 0.4s var(--transition); }
+.form-field:focus ~ .form-field-line { width: 100%; }
+select.form-field option { color: var(--text-primary); background: var(--white); }
+textarea.form-field { resize: vertical; min-height: 100px; padding-top: 1.2rem; }
+.form-submit { margin-top: 2.5rem; }
+.btn-submit { width: 100%; padding: 1.2rem; background: var(--gold); color: var(--white); font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; cursor: none; transition: background 0.35s var(--transition); border: none; font-family: 'Jost', sans-serif; }
+.btn-submit:hover { background: var(--gold-hover); }
+.form-success { display: none; text-align: center; padding: 2rem; border: 1px solid var(--gold); background: var(--gold-pale); margin-top: 1.5rem; }
+.form-success h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--gold-hover); margin-bottom: 0.5rem; }
+.form-success p { font-size: 0.85rem; color: var(--text-secondary); font-weight: 300; }
+.form-connect { text-align: center; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+.form-connect-text { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); margin-bottom: 1.5rem; }
+.form-connect-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-whatsapp { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 2rem; background: #25D366; color: var(--white); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; transition: background 0.3s; font-family: 'Jost', sans-serif; }
+.btn-whatsapp:hover { background: #1ebe5b; }
+.btn-email { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 2rem; background: var(--text-primary); color: var(--white); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; transition: background 0.3s; font-family: 'Jost', sans-serif; }
+.btn-email:hover { background: #2d2722; }
+.btn-whatsapp svg, .btn-email svg { width: 18px; height: 18px; }
+
+/* FOOTER */
+#footer { background: var(--dark); padding: 6rem 4rem 0; color: var(--ivory); }
+.footer-top { text-align: center; margin-bottom: 4rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; letter-spacing: 0.4em; color: var(--gold); display: block; }
+.footer-logo-sub { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 0.3rem; display: block; }
+.footer-rule { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem auto; opacity: 0.6; }
+.footer-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.35); letter-spacing: 0.15em; font-style: italic; font-family: 'Cormorant Garamond', serif; }
+.footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-col h4 { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+.footer-col p, .footer-col a { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.8; font-weight: 300; transition: color 0.3s; display: block; margin-bottom: 0.4rem; }
+.footer-col a:hover { color: var(--gold-light); }
+.footer-social { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.footer-social-link { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--gold); transition: border-color 0.3s, background 0.3s; }
+.footer-social-link:hover { border-color: var(--gold); background: rgba(184,149,42,0.15); }
+.footer-social-link svg { width: 16px; height: 16px; }
+.footer-bottom { padding: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.25); letter-spacing: 0.08em; }
+.footer-copy span { color: var(--gold); margin: 0 0.4rem; }
+.footer-legal { display: flex; gap: 2rem; }
+.footer-legal a { font-size: 0.7rem; color: rgba(255,255,255,0.25); letter-spacing: 0.08em; transition: color 0.3s; }
+.footer-legal a:hover { color: var(--gold); }
+
+/* FLOATING */
+#whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 900; }
+.whatsapp-btn { width: 58px; height: 58px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.35); transition: transform 0.3s var(--transition); position: relative; cursor: none; }
+.whatsapp-btn:hover { transform: scale(1.1); }
+.whatsapp-btn svg { width: 28px; height: 28px; color: var(--white); }
+.whatsapp-pulse { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--gold-light); animation: waPulse 2s ease-in-out infinite; opacity: 0; }
+@keyframes waPulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
+#book-pill { position: fixed; left: 0; top: 50%; transform: translateY(-50%) rotate(-90deg) translateX(-100%); transform-origin: left center; z-index: 900; display: flex; opacity: 0; transition: opacity 0.4s; }
+.book-pill-btn { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.4rem; background: var(--gold); color: var(--white); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; cursor: none; transition: background 0.3s; }
+.book-pill-btn:hover { background: var(--gold-hover); }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .packages-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .avail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  #navbar { padding: 1.2rem 2rem; }
+  #navbar.scrolled { padding: 0.8rem 2rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-content { padding-left: 0; border-left: none; }
+  .about-content::before { display: none; }
+  .nature-panel.active { grid-template-columns: 1fr; }
+  .testimonials-track { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  #book-pill { display: none; }
+  #lang-switcher { display: none; }
+}
+@media (max-width: 768px) {
+  #about, #services, #portfolio, #nature, #testimonials, #packages, #booking, #availability, #footer { padding: 5rem 1.5rem; }
+  .masonry-grid { column-count: 2; }
+  .services-grid { grid-template-columns: 1fr; }
+  .packages-grid { grid-template-columns: 1fr; }
+  .about-image-frame img { height: 350px; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .stat-number { font-size: 2.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; align-items: center; }
+  .masonry-grid { column-count: 1; }
+  .stats-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  #navbar { padding: 1rem 1.2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-legal { justify-content: center; }
+}
+
+/* ===== MOBILE FIX PACK — added by ChatGPT ===== */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Phones/tablets do not need a fake desktop cursor. It can create odd dots and broken tap feeling. */
+@media (hover: none), (pointer: coarse) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  .masonry-item,
+  .service-card,
+  .package-card,
+  .cal-cell,
+  .hamburger,
+  .mobile-menu-close,
+  .mobile-lang-btn,
+  .nature-tab,
+  .testimonial-dot,
+  .package-btn,
+  .btn-submit,
+  .whatsapp-btn,
+  .book-pill-btn {
+    cursor: auto !important;
+  }
+
+  #cursor,
+  #cursor-trail {
+    display: none !important;
+  }
+
+  .service-card,
+  .package-card {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navbar */
+  #navbar {
+    top: 0 !important;
+    padding: 0.9rem 1rem !important;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--border), 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  #navbar.scrolled {
+    padding: 0.8rem 1rem !important;
+  }
+
+  .nav-logo {
+    font-size: clamp(1rem, 5vw, 1.25rem);
+    letter-spacing: 0.12em;
+    max-width: calc(100vw - 80px);
+    color: var(--gold);
+    white-space: normal;
+  }
+
+  .nav-logo span,
+  #navbar:not(.scrolled) .nav-logo span {
+    color: var(--text-light) !important;
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hamburger span,
+  #navbar.scrolled .hamburger span {
+    background: var(--text-primary) !important;
+  }
+
+  /* Hero */
+  #hero {
+    height: 100svh;
+    min-height: 620px;
+    padding: 5.5rem 1rem 3rem;
+  }
+
+  .hero-bg {
+    inset: 0;
+    background-position: center top;
+    transform: none !important;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 0 0.75rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    line-height: 1.7;
+    margin-bottom: 1.3rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.45rem, 15vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    overflow-wrap: break-word;
+  }
+
+  .hero-subtitle {
+    max-width: 320px;
+    margin: 1.4rem auto 2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    width: 100%;
+    gap: 0.85rem;
+  }
+
+  .btn-gold,
+  .btn-outline {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+    padding: 0.95rem 1.15rem;
+    letter-spacing: 0.13em;
+    text-align: center;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  /* Section spacing */
+  #about,
+  #services,
+  #portfolio,
+  #nature,
+  #testimonials,
+  #packages,
+  #booking,
+  #availability,
+  #footer {
+    padding: 4.5rem 1rem;
+  }
+
+  .section-title,
+  .nature-title {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 1.08;
+  }
+
+  .section-eyebrow,
+  .nature-eyebrow {
+    letter-spacing: 0.24em;
+    line-height: 1.5;
+  }
+
+  .about-grid,
+  .services-inner,
+  .portfolio-inner,
+  .nature-inner,
+  .testimonials-inner,
+  .packages-inner,
+  .booking-inner,
+  .availability-inner {
+    max-width: 100%;
+  }
+
+  .services-header,
+  .portfolio-header,
+  .testimonials-header,
+  .packages-header,
+  .booking-header,
+  .availability-header {
+    margin-bottom: 2.6rem;
+  }
+
+  /* About */
+  .about-image-frame::before {
+    display: none;
+  }
+
+  .about-image-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .about-body {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Cards */
+  .service-card,
+  .testimonial-card,
+  .package-body,
+  .cal-wrap,
+  .avail-result-box,
+  .booked-dates-list {
+    padding: 1.35rem;
+  }
+
+  /* Portfolio */
+  .masonry-grid {
+    column-count: 1;
+    column-gap: 0;
+  }
+
+  .masonry-item {
+    margin-bottom: 1rem;
+  }
+
+  /* Lightbox */
+  .lightbox-inner {
+    max-width: 100vw;
+    max-height: 100svh;
+    padding: 1rem;
+  }
+
+  .lightbox-inner img {
+    max-width: calc(100vw - 2rem);
+    max-height: 70svh;
+  }
+
+  .lightbox-close {
+    top: 0.75rem;
+    right: 1rem;
+    z-index: 2;
+    background: var(--white);
+    padding: 0.4rem 0.6rem;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .lightbox-nav.prev {
+    left: calc(50% - 54px);
+  }
+
+  .lightbox-nav.next {
+    right: calc(50% - 54px);
+  }
+
+  /* Availability calendar */
+  .avail-grid {
+    gap: 2rem;
+  }
+
+  .cal-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cal-header {
+    gap: 1rem;
+  }
+
+  .cal-month-label {
+    font-size: 1.15rem;
+  }
+
+  .cal-days-header,
+  .cal-grid {
+    min-width: 252px;
+  }
+
+  .cal-day-name {
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+  }
+
+  .cal-cell {
+    min-width: 36px;
+    font-size: 0.75rem;
+  }
+
+  .cal-legend {
+    gap: 0.8rem;
+  }
+
+  /* Nature tabs */
+  .nature-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    gap: 1.2rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .nature-tab {
+    flex: 0 0 auto;
+    margin-right: 0;
+    padding: 0.8rem 0;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+  }
+
+  .nature-panel-content h3 {
+    font-size: 1.8rem;
+  }
+
+  .nature-panel-content p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  /* Forms and footer */
+  .form-connect-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-whatsapp,
+  .btn-email {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-logo {
+    font-size: clamp(1.45rem, 9vw, 2.1rem);
+    letter-spacing: 0.18em;
+    line-height: 1.15;
+  }
+
+  .footer-logo-sub {
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+  }
+
+  .footer-grid {
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-legal {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  #whatsapp-float {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 380px) {
+  .loading-logo {
+    font-size: 1.7rem;
+    letter-spacing: 0.18em;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 14vw, 3.4rem);
+  }
+
+  .hero-eyebrow,
+  .hero-subtitle {
+    letter-spacing: 0.14em;
+  }
+
+  #about,
+  #services,
+  #portfolio,
+  #nature,
+  #testimonials,
+  #packages,
+  #booking,
+  #availability,
+  #footer {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+}
+
+</style>
+</head>
+<body class="loading">
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="loading-logo">SJ PIXEL PALETTE</div>
+  <div class="loading-tagline" data-i18n="tagline">Luxury Photography Studio · India</div>
+  <div class="loading-line-wrap"><div class="loading-line-inner"></div></div>
+</div>
+
+<!-- LANGUAGE SWITCHER -->
+<div id="lang-switcher">
+  <button class="lang-btn active" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="hi">हिंदी</button>
+  <button class="lang-btn" data-lang="mr">मराठी</button>
+  <button class="lang-btn" data-lang="pa">ਪੰਜਾਬੀ</button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    SJ PIXEL PALETTE
+    <span data-i18n="nav-tagline">Fine Art Photography</span>
+  </a>
+  <div class="nav-links">
+    <a href="#hero" data-i18n="nav-home">Home</a>
+    <a href="#portfolio" data-i18n="nav-portfolio">Portfolio</a>
+    <a href="#services" data-i18n="nav-services">Services</a>
+    <a href="#nature" data-i18n="nav-nature">Nature &amp; Wildlife</a>
+    <a href="#availability" data-i18n="nav-avail">Check Dates</a>
+    <a href="#about" data-i18n="nav-about">About</a>
+    <a href="#booking" data-i18n="nav-book">Book Now</a>
+    <div class="nav-icons">
+      <a href="https://wa.me/919115137966" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/sjpixelpalette/" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+    </div>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <button class="mobile-menu-close" id="mobile-close">✕</button>
+  <a href="#hero" class="mobile-link" data-i18n="nav-home">Home</a>
+  <a href="#portfolio" class="mobile-link" data-i18n="nav-portfolio">Portfolio</a>
+  <a href="#services" class="mobile-link" data-i18n="nav-services">Services</a>
+  <a href="#nature" class="mobile-link" data-i18n="nav-nature">Nature &amp; Wildlife</a>
+  <a href="#availability" class="mobile-link" data-i18n="nav-avail">Check Dates</a>
+  <a href="#about" class="mobile-link" data-i18n="nav-about">About</a>
+  <a href="#booking" class="mobile-link" data-i18n="nav-book">Book Now</a>
+  <div class="mobile-lang-row">
+    <button class="mobile-lang-btn active" data-lang="en">EN</button>
+    <button class="mobile-lang-btn" data-lang="hi">हिंदी</button>
+    <button class="mobile-lang-btn" data-lang="mr">मराठी</button>
+    <button class="mobile-lang-btn" data-lang="pa">ਪੰਜਾਬੀ</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero-eyebrow">SJ Pixel Palette · Est. 2009 · India</div>
+    <h1 class="hero-title">
+      <span data-i18n="hero-line1">WHERE MOMENTS</span><br>
+      <span class="line2" data-i18n="hero-line2">BECOME ETERNAL</span>
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero-sub">Luxury Wedding &amp; Fine Art Photography</p>
+    <div class="hero-ctas">
+      <a href="#portfolio" class="btn-gold magnetic-btn"><span data-i18n="hero-cta1">View Portfolio</span></a>
+      <a href="#booking" class="btn-outline magnetic-btn" data-i18n="hero-cta2">Book a Session</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="hero-scroll-text" data-i18n="scroll">Scroll</span>
+    <div class="hero-scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap fade-up">
+      <div class="about-image-frame">
+        <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80" alt="SJ — Photographer" loading="lazy">
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="fade-up fade-up-delay-1">
+        <p class="section-eyebrow" data-i18n="about-eyebrow">About the Artist</p>
+        <h2 class="section-title" data-i18n="about-title">Capturing Stories<br>That Last Forever</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <div class="fade-up fade-up-delay-2">
+        <p class="about-body" data-i18n="about-p1">Every frame I capture carries a heartbeat. I'm SJ — a visual storyteller based in Punjab, India, with over 15 years of experience translating life's most profound moments into timeless imagery. My lens has witnessed love bloom across continents, wildlife breathe in untouched wilderness, stars wheel silently above ancient landscapes, and human emotion in its most raw, unguarded form.</p>
+        <p class="about-body" data-i18n="about-p2">My approach is rooted in stillness — the art of being present before the shutter clicks. Whether it's the trembling hands of a bride or the patient wait for a golden hour shaft of light, I believe extraordinary photography lives in the quiet spaces between moments. Luxury, to me, is not excess — it is the precision of purpose.</p>
+        <p class="about-body" data-i18n="about-p3">Trained in both classical and contemporary techniques, I blend cinematic storytelling with documentary authenticity. My work has been featured in international publications and exhibited across galleries in Mumbai, Delhi, and Chandigarh.</p>
+      </div>
+      <div class="about-signature fade-up fade-up-delay-3">— SJ, Founder &amp; Lead Photographer</div>
+      <div class="stats-row fade-up fade-up-delay-4">
+        <div class="stat-item">
+          <span class="stat-number" data-target="350">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label" data-i18n="stat1">Weddings</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="12">0</span>
+          <span class="stat-label" data-i18n="stat2">Countries</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="15">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label" data-i18n="stat3">Years Experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <p class="section-eyebrow fade-up" data-i18n="serv-eyebrow">What We Do</p>
+      <h2 class="section-title fade-up fade-up-delay-1" data-i18n="serv-title">Our Expertise</h2>
+      <div class="gold-rule center fade-up fade-up-delay-2"></div>
+      <p style="font-size:0.9rem;color:var(--text-secondary);font-weight:300;max-width:480px;margin:0 auto;line-height:1.8;" class="fade-up fade-up-delay-3" data-i18n="serv-desc">From the grandeur of a luxury wedding to the silence of a starlit wilderness — every discipline we practice is an art form in itself.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up fade-up-delay-1" data-tilt>
+        <span class="service-card-num">01</span>
+        <h3 data-i18n="s1-title">Luxury Weddings</h3>
+        <p data-i18n="s1-desc">Full-day coverage of your most sacred celebration. From intimate mehendi ceremonies to grand reception nights — we document every heartbeat with cinematic precision and editorial grace.</p>
+        <a href="#booking" class="service-card-link" data-i18n="enquire">Enquire →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2" data-tilt>
+        <span class="service-card-num">02</span>
+        <h3 data-i18n="s2-title">Pre-Wedding Shoots</h3>
+        <p data-i18n="s2-desc">Romantic destination stories before your big day. From the golden dunes of Rajasthan to the misty hills of Coorg — we craft visual narratives as unique as your love story.</p>
+        <a href="#booking" class="service-card-link" data-i18n="enquire">Enquire →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-3" data-tilt>
+        <span class="service-card-num">03</span>
+        <h3 data-i18n="s3-title">Portrait Sessions</h3>
+        <p data-i18n="s3-desc">Deeply personal fine art portraits that reveal character and soul. Individual, couple, family, or executive — each session is a collaborative act of visual storytelling.</p>
+        <a href="#booking" class="service-card-link" data-i18n="enquire">Enquire →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-4" data-tilt>
+        <span class="service-card-num">04</span>
+        <h3 data-i18n="s4-title">Fashion &amp; Editorial</h3>
+        <p data-i18n="s4-desc">High-concept fashion photography for designers, brands, and publications. Studio and location shoots. Retouching to international magazine standards. Mood boards and creative direction available.</p>
+        <a href="#booking" class="service-card-link" data-i18n="enquire">Enquire →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-5" data-tilt>
+        <span class="service-card-num">05</span>
+        <h3 data-i18n="s5-title">Corporate Events</h3>
+        <p data-i18n="s5-desc">Professional, discreet coverage for conferences, product launches, brand activations, and corporate milestones. Delivered with speed, precision, and editorial quality.</p>
+        <a href="#booking" class="service-card-link" data-i18n="enquire">Enquire →</a>
+      </div>
+      <div class="service-card fade-up fade-up-delay-6" data-tilt>
+        <span class="service-card-num">06</span>
+        <h3 data-i18n="s6-title">Fine Art Prints</h3>
+        <p data-i18n="s6-desc">Museum-quality archival prints of our finest work — wildlife, nature, and astrophotography. Printed on premium Hahnemühle paper. Limited editions, signed and certified. A living room deserves living art.</p>
+        <a href="#booking" class="service-card-link" data-i18n="enquire">Enquire →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-header">
+      <p class="section-eyebrow fade-up" data-i18n="port-eyebrow">Selected Work</p>
+      <h2 class="section-title fade-up fade-up-delay-1" data-i18n="port-title">Portfolio — Love Stories</h2>
+      <div class="gold-rule center fade-up fade-up-delay-2"></div>
+      <p class="portfolio-subtitle fade-up fade-up-delay-3" data-i18n="port-sub">Every image a chapter · Every chapter a lifetime</p>
+    </div>
+    <div class="masonry-grid" id="galleryGrid">
+      <div class="masonry-item fade-up">
+        <img src="https://i.pinimg.com/736x/18/20/b9/1820b98807a39f49a492dc4cc8737cdf.jpg" alt="Wedding Ceremony" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>The Sacred Vows</h4><span>Wedding Ceremony · Jaipur</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-1">
+        <img src="https://i.pinimg.com/1200x/4d/ac/2d/4dac2dfde45d36305a98e3135e88fdd7.jpg" alt="Bridal Portrait" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>The Bridal Glow</h4><span>Bridal Portrait · Mumbai</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-2">
+        <img src="https://i.pinimg.com/736x/ad/ff/1b/adff1b3a4ca583360a7dc91591627bbe.jpg" alt="Reception" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>Golden Reception</h4><span>Wedding Reception · Udaipur</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-1">
+        <img src="https://i.pinimg.com/736x/66/38/94/663894cdb14c1d860f2e706f2c17ec7a.jpg" alt="Pre-wedding" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>Among the Wildflowers</h4><span>Pre-Wedding · Coorg</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-2">
+        <img src="https://i.pinimg.com/736x/32/51/08/325108f811b9edb5cad955e9f37a8ce9.jpg" alt="Wedding couple" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>Eternally Yours</h4><span>Wedding · Goa</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-3">
+        <img src="https://i.pinimg.com/736x/be/0c/77/be0c77479b77c0247029d9e43141ae91.jpg" alt="Candid wedding" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>In Between Moments</h4><span>Candid Coverage · Delhi</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-2">
+        <img src="https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=800&q=80" alt="Wedding details" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>The Fine Details</h4><span>Detail Photography · Chennai</span></div></div>
+      </div>
+      <div class="masonry-item fade-up fade-up-delay-3">
+        <img src="https://i.pinimg.com/736x/90/6b/7e/906b7e269cac5db9b9d32d8272157e84.jpg" alt="Wedding portrait" loading="lazy">
+        <div class="masonry-overlay"><div class="masonry-caption"><h4>Written in Light</h4><span>Couple Portrait · Kerala</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">✕ Close</button>
+    <img id="lightboxImg" src="" alt="Gallery Image">
+    <button class="lightbox-nav prev" id="lightboxPrev">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="lightbox-nav next" id="lightboxNext">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- DATE AVAILABILITY -->
+<section id="availability">
+  <div class="availability-inner">
+    <div class="availability-header">
+      <p class="section-eyebrow fade-up" data-i18n="avail-eyebrow">Plan Ahead</p>
+      <h2 class="section-title fade-up fade-up-delay-1" data-i18n="avail-title">Check Date Availability</h2>
+      <div class="gold-rule center fade-up fade-up-delay-2"></div>
+      <p style="font-size:0.88rem;color:var(--text-secondary);font-weight:300;max-width:460px;margin:0 auto;line-height:1.8;" class="fade-up fade-up-delay-3" data-i18n="avail-desc">Select your preferred date to instantly see if SJ is available to capture your story. Dates book quickly — especially for wedding season.</p>
+    </div>
+    <div class="avail-grid fade-up fade-up-delay-4">
+      <div>
+        <div class="cal-wrap">
+          <div class="cal-header">
+            <button class="cal-nav-btn" id="calPrev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="cal-month-label" id="calMonthLabel"></span>
+            <button class="cal-nav-btn" id="calNext">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="cal-days-header">
+            <div class="cal-day-name">Sun</div>
+            <div class="cal-day-name">Mon</div>
+            <div class="cal-day-name">Tue</div>
+            <div class="cal-day-name">Wed</div>
+            <div class="cal-day-name">Thu</div>
+            <div class="cal-day-name">Fri</div>
+            <div class="cal-day-name">Sat</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <div class="legend-item"><div class="legend-dot booked"></div><span data-i18n="leg-booked">Booked</span></div>
+            <div class="legend-item"><div class="legend-dot available"></div><span data-i18n="leg-avail">Available</span></div>
+            <div class="legend-item"><div class="legend-dot today"></div><span data-i18n="leg-today">Today</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="avail-info">
+        <div class="avail-result-box" id="availResult">
+          <h4 data-i18n="avail-select-h">Select a Date</h4>
+          <p data-i18n="avail-select-p">Click any date on the calendar to instantly check availability for your event.</p>
+        </div>
+        <div class="avail-cta-wrap" id="availCta" style="display:none;">
+          <a href="#booking" class="btn-gold"><span data-i18n="avail-cta">Request This Date</span></a>
+          <a href="https://wa.me/919115137966?text=Hi%20SJ%2C%20I%20would%20like%20to%20check%20availability%20for%20my%20event." target="_blank" rel="noopener" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-i18n="wa-confirm">Confirm on WhatsApp</span>
+          </a>
+        </div>
+        <div class="booked-dates-list">
+          <h5 data-i18n="upcoming">Upcoming Booked Dates</h5>
+          <ul id="bookedList"></ul>
+        </div>
+        <div class="avail-note" data-i18n="avail-note">
+          Peak wedding season (Oct – Feb) fills up 6–8 months in advance. We recommend enquiring early to secure your date.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NATURE -->
+<section id="nature">
+  <canvas id="starCanvas"></canvas>
+  <div class="nature-inner">
+    <p class="nature-eyebrow fade-up" data-i18n="nat-eyebrow">Beyond the Celebration</p>
+    <h2 class="nature-title fade-up fade-up-delay-1" data-i18n="nat-title">Into the Wild<br><em>&amp; the Cosmos</em></h2>
+    <div class="nature-tabs">
+      <button class="nature-tab active" data-tab="nature-tab" data-i18n="tab-nature">Nature</button>
+      <button class="nature-tab" data-tab="wildlife-tab" data-i18n="tab-wildlife">Wildlife</button>
+      <button class="nature-tab" data-tab="astro-tab" data-i18n="tab-astro">Astrophotography</button>
+    </div>
+    <div class="nature-panels">
+      <div class="nature-panel active" id="nature-tab">
+        <div>
+          <div class="nature-panel-image">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80" alt="Nature Photography" loading="lazy">
+          </div>
+        </div>
+        <div class="nature-panel-content">
+          <h3>The Language of the Land</h3>
+          <p>India's natural canvas is endlessly breathtaking — ancient forests, cascading waterfalls, mist-draped valleys, and monsoon-kissed meadows. My nature photography is a meditative practice — hours of stillness rewarded by a single frame of transcendent beauty.</p>
+          <p style="margin-top:1rem;">Shot across the Western Ghats, Himalayan foothills, and the wetlands of Assam, these frames capture the world as it exists when humans step aside and nature exhales.</p>
+          <span class="nature-caption">Western Ghats · India</span>
+        </div>
+      </div>
+      <div class="nature-panel" id="wildlife-tab">
+        <div>
+          <div class="nature-panel-image">
+            <img src="https://i.pinimg.com/736x/9e/e5/ab/9ee5ab54413ba1710452a5539f5ae9fc.jpg" loading="lazy">
+          </div>
+        </div>
+        <div class="nature-panel-content">
+          <h3>The Wild, Unscripted</h3>
+          <p>Wildlife photography demands a rare combination of patience, silence, and split-second decisiveness. I have spent thousands of hours in the forests of Corbett, Ranthambore, Kaziranga, and Sundarbans — waiting, watching, and witnessing the unscripted theatre of nature.</p>
+          <p style="margin-top:1rem;">These are not photographs taken — they are photographs granted. I am simply the witness the moment allowed.</p>
+          <span class="nature-caption">Ranthambore National Park · Rajasthan</span>
+        </div>
+      </div>
+      <div class="nature-panel" id="astro-tab">
+        <div>
+          <div class="nature-panel-image">
+            <img src="https://i.pinimg.com/736x/39/6d/61/396d61a05c5283242bc6633de8447b40.jpg" alt="Astrophotography" loading="lazy">
+          </div>
+          <div class="nature-panel-image-secondary">
+            <img src="https://lifeontheplanetladakh.com/wp-content/uploads/2025/09/IMG_9269.webp" alt="Milky Way" loading="lazy">
+          </div>
+        </div>
+        <div class="nature-panel-content">
+          <h3>Written in Starlight</h3>
+          <p>The night sky above Ladakh, Spiti Valley, and the Rann of Kutch is among the most spectacular in the world. Long exposures, tracked mounts, precise weather windows, and months of planning — all distilled into images that remind us how vast and luminous the universe truly is.</p>
+          <p style="margin-top:1rem;">The Milky Way is not a background — it is the subject. These images are available as limited edition fine art prints.</p>
+          <span class="nature-caption">Hanle, Ladakh · 4,600m Altitude</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <p class="section-eyebrow fade-up" data-i18n="test-eyebrow">Client Stories</p>
+      <h2 class="section-title fade-up fade-up-delay-1" data-i18n="test-title">Words That Stay With Us</h2>
+      <div class="gold-rule center fade-up fade-up-delay-2"></div>
+    </div>
+    <div class="testimonials-track fade-up fade-up-delay-3">
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-quote">"SJ captured moments from our wedding that we didn't even know happened. Watching the images for the first time, my husband and I wept — not because they were beautiful photographs, but because they were so profoundly true. Every expression, every stolen glance, every prayer. SJ doesn't take photographs. He collects souls."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&q=80" class="testimonial-author-img" alt="Priya & Arjun">
+          <div>
+            <span class="testimonial-author-name">Priya &amp; Arjun Mehta</span>
+            <span class="testimonial-author-detail">Luxury Wedding · Udaipur, 2024</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-quote">"I hired SJ for our editorial campaign and what we received exceeded every expectation. The team is professional, the creative direction is visionary, and the final images had a cinematic quality that our competitors couldn't replicate. Our campaign performed 3x above target. This is not a vendor — this is a creative partner."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" class="testimonial-author-img" alt="Rohan Sharma">
+          <div>
+            <span class="testimonial-author-name">Rohan Sharma</span>
+            <span class="testimonial-author-detail">Creative Director · Delhi Fashion Week</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimonial-quote">"The astrophotography print I purchased from SJ hangs in my study and visitors inevitably stop mid-conversation to stand before it in silence. It is not merely a photograph — it is a window into infinity. The quality of print, the framing, the certification — it is a true work of fine art. Worth every rupee and more."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" class="testimonial-author-img" alt="Dr. Vikram Nair">
+          <div>
+            <span class="testimonial-author-name">Dr. Vikram Nair</span>
+            <span class="testimonial-author-detail">Fine Art Collector · Bengaluru</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-dots">
+      <div class="testimonial-dot active"></div>
+      <div class="testimonial-dot"></div>
+      <div class="testimonial-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="packages-inner">
+    <div class="packages-header">
+      <p class="section-eyebrow fade-up" data-i18n="pkg-eyebrow">Investment</p>
+      <h2 class="section-title fade-up fade-up-delay-1" data-i18n="pkg-title">Our Packages</h2>
+      <div class="gold-rule center fade-up fade-up-delay-2"></div>
+      <p style="font-size:0.88rem;color:var(--text-secondary);font-weight:300;max-width:450px;margin:0 auto;line-height:1.8;" class="fade-up fade-up-delay-3" data-i18n="pkg-desc">Each package is a starting point. Every vision is unique — contact us for a fully customised proposal.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card fade-up fade-up-delay-1">
+        <div class="package-top-bar"></div>
+        <div class="package-body">
+          <span class="package-name">Silver</span>
+          <span class="package-price">₹45,000</span>
+          <p class="package-price-sub" data-i18n="pkg-start">Starting price · Customisable</p>
+          <div class="package-divider"></div>
+          <ul class="package-features">
+            <li>8 Hours of Coverage</li>
+            <li>1 Lead Photographer</li>
+            <li>400+ Professionally Edited Images</li>
+            <li>Online Gallery (Private)</li>
+            <li>2 Weeks Delivery</li>
+            <li>Digital Download in High Resolution</li>
+            <li>1 Complimentary Pre-Shoot Consultation</li>
+          </ul>
+          <a href="#booking" class="package-btn package-btn-outlined" data-i18n="pkg-book">Book This Package</a>
+        </div>
+      </div>
+      <div class="package-card featured fade-up fade-up-delay-2">
+        <div class="package-top-bar"></div>
+        <div class="package-body">
+          <span class="package-badge" data-i18n="popular">Most Popular</span>
+          <span class="package-name">Gold</span>
+          <span class="package-price">₹85,000</span>
+          <p class="package-price-sub" data-i18n="pkg-sig">Our signature · Most requested</p>
+          <div class="package-divider"></div>
+          <ul class="package-features">
+            <li>Full Day Coverage (12 Hours)</li>
+            <li>2 Photographers + 1 Videographer</li>
+            <li>800+ Professionally Edited Images</li>
+            <li>Cinematic Highlight Reel (5–7 min)</li>
+            <li>Premium Flush-Mount Album (60 pages)</li>
+            <li>Private Online Gallery (1 Year)</li>
+            <li>10 Days Delivery</li>
+            <li>Print-Ready High Resolution Files</li>
+            <li>Pre-Wedding Shoot Session (2 Hours)</li>
+            <li>Dedicated Project Manager</li>
+          </ul>
+          <a href="#booking" class="package-btn package-btn-gold" data-i18n="pkg-book">Book This Package</a>
+        </div>
+      </div>
+      <div class="package-card fade-up fade-up-delay-3">
+        <div class="package-top-bar"></div>
+        <div class="package-body">
+          <span class="package-name">Platinum</span>
+          <span class="package-price">₹1,50,000</span>
+          <p class="package-price-sub" data-i18n="pkg-ult">The ultimate experience</p>
+          <div class="package-divider"></div>
+          <ul class="package-features">
+            <li>Multi-Day Event Coverage (up to 3 days)</li>
+            <li>3 Photographers + Full Video Crew</li>
+            <li>1500+ Professionally Edited Images</li>
+            <li>Cinematic Wedding Film (15–20 min)</li>
+            <li>Luxury Leather Album + 2 Parent Albums</li>
+            <li>Aerial Drone Coverage (subject to permissions)</li>
+            <li>Fine Art Prints (set of 12, framed)</li>
+            <li>Private Gallery (Lifetime)</li>
+            <li>Destination Coverage Available</li>
+            <li>Full Creative Direction &amp; Mood Board</li>
+            <li>Priority Booking &amp; Dedicated Hotline</li>
+          </ul>
+          <a href="#booking" class="package-btn package-btn-outlined" data-i18n="pkg-book">Book This Package</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-header">
+      <p class="section-eyebrow fade-up" data-i18n="book-eyebrow">Begin Your Journey</p>
+      <h2 class="section-title fade-up fade-up-delay-1" data-i18n="book-title">Begin Your Story</h2>
+      <div class="gold-rule center fade-up fade-up-delay-2"></div>
+      <p style="font-size:0.88rem;color:var(--text-secondary);font-weight:300;line-height:1.8;max-width:460px;margin:0 auto;" class="fade-up fade-up-delay-3" data-i18n="book-desc">Every great story starts with a single conversation. Share your vision with us and we'll craft something extraordinary together.</p>
+    </div>
+    <form id="bookingForm" novalidate class="fade-up fade-up-delay-4">
+      <div class="form-grid">
+        <div class="form-group">
+          <input type="text" id="fname" class="form-field" placeholder=" " required>
+          <label for="fname" class="form-label" data-i18n="f-name">Full Name *</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <input type="email" id="femail" class="form-field" placeholder=" " required>
+          <label for="femail" class="form-label" data-i18n="f-email">Email Address *</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="fphone" class="form-field" placeholder=" " required>
+          <label for="fphone" class="form-label" data-i18n="f-phone">Phone Number *</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <select id="feventtype" class="form-field" required>
+            <option value="" disabled selected></option>
+            <option>Luxury Wedding</option>
+            <option>Pre-Wedding Shoot</option>
+            <option>Portrait Session</option>
+            <option>Fashion &amp; Editorial</option>
+            <option>Corporate Event</option>
+            <option>Fine Art Print Enquiry</option>
+            <option>Nature / Wildlife / Astrophotography</option>
+            <option>Other</option>
+          </select>
+          <label for="feventtype" class="form-label" data-i18n="f-type">Event Type *</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <input type="date" id="feventdate" class="form-field" placeholder=" ">
+          <label for="feventdate" class="form-label" data-i18n="f-date">Event Date</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <input type="text" id="flocation" class="form-field" placeholder=" ">
+          <label for="flocation" class="form-label" data-i18n="f-loc">Event Location</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <select id="fbudget" class="form-field">
+            <option value="" disabled selected></option>
+            <option>Under ₹50,000</option>
+            <option>₹50,000 – ₹1,00,000</option>
+            <option>₹1,00,000 – ₹2,00,000</option>
+            <option>₹2,00,000 – ₹5,00,000</option>
+            <option>Above ₹5,00,000</option>
+            <option>Flexible / To Discuss</option>
+          </select>
+          <label for="fbudget" class="form-label" data-i18n="f-budget">Budget Range</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group">
+          <select id="fhear" class="form-field">
+            <option value="" disabled selected></option>
+            <option>Instagram</option>
+            <option>Google Search</option>
+            <option>Word of Mouth / Referral</option>
+            <option>Wedding Planning Platform</option>
+            <option>Facebook</option>
+            <option>Pinterest</option>
+            <option>Exhibition / Gallery</option>
+            <option>Other</option>
+          </select>
+          <label for="fhear" class="form-label" data-i18n="f-hear">How Did You Find Us?</label>
+          <div class="form-field-line"></div>
+        </div>
+        <div class="form-group full">
+          <textarea id="fmessage" class="form-field" placeholder=" " rows="4"></textarea>
+          <label for="fmessage" class="form-label" data-i18n="f-msg">Your Vision &amp; Message</label>
+          <div class="form-field-line"></div>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-submit" data-i18n="f-submit">Send My Enquiry</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <h4 data-i18n="success-h">Thank You for Reaching Out ✦</h4>
+        <p data-i18n="success-p">We have received your enquiry and will be in touch within 24 hours. We look forward to creating something extraordinary with you.</p>
+      </div>
+    </form>
+    <div class="form-connect fade-up">
+      <p class="form-connect-text" data-i18n="or-connect">Or connect directly</p>
+      <div class="form-connect-btns">
+        <a href="https://wa.me/919115137966" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-i18n="wa-chat">Chat on WhatsApp</span>
+        </a>
+        <a href="mailto:hello@sjpixelpalette.com" class="btn-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span data-i18n="email-us">hello@sjpixelpalette.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-top">
+    <span class="footer-logo">SJ PIXEL PALETTE</span>
+    <span class="footer-logo-sub" data-i18n="footer-sub">Luxury Photography Studio · India</span>
+    <div class="footer-rule"></div>
+    <p class="footer-tagline" data-i18n="footer-tagline">"Where every frame holds a lifetime."</p>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4 data-i18n="footer-about">About</h4>
+      <p>SJ Pixel Palette is an award-winning luxury photography studio based in Punjab, India, specialising in weddings, portraits, fashion, wildlife, and astrophotography across India and worldwide.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/sjpixelpalette/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/sjpixelpalette" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@sjpixelpalette" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+        <a href="https://www.pinterest.com/sjpixelpalette" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Pinterest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.16 1.22-5.16s-.31-.63-.31-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.58 2.26-.87 3.52-.25 1.05.52 1.9 1.54 1.9 1.84 0 3.09-2.36 3.09-5.16 0-2.14-1.44-3.63-3.51-3.63-2.39 0-3.79 1.79-3.79 3.65 0 .72.28 1.49.62 1.91.07.08.08.15.06.23-.06.26-.2.84-.23.96-.04.15-.13.19-.3.11-1.11-.52-1.81-2.14-1.81-3.44 0-2.8 2.03-5.37 5.85-5.37 3.07 0 5.46 2.19 5.46 5.11 0 3.05-1.92 5.5-4.58 5.5-.9 0-1.74-.47-2.03-1.02l-.55 2.07c-.2.77-.74 1.73-1.1 2.32.83.26 1.7.4 2.61.4 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer-links">Quick Links</h4>
+      <a href="#hero" data-i18n="nav-home">Home</a>
+      <a href="#about" data-i18n="nav-about">About SJ</a>
+      <a href="#portfolio" data-i18n="nav-portfolio">Portfolio</a>
+      <a href="#nature" data-i18n="nav-nature">Nature &amp; Wildlife</a>
+      <a href="#testimonials" data-i18n="test-title">Client Stories</a>
+      <a href="#availability" data-i18n="nav-avail">Check Dates</a>
+      <a href="#booking" data-i18n="nav-book">Book a Session</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer-serv">Services</h4>
+      <a href="#services" data-i18n="s1-title">Luxury Weddings</a>
+      <a href="#services" data-i18n="s2-title">Pre-Wedding Shoots</a>
+      <a href="#services" data-i18n="s3-title">Portrait Sessions</a>
+      <a href="#services" data-i18n="s4-title">Fashion &amp; Editorial</a>
+      <a href="#services" data-i18n="s5-title">Corporate Events</a>
+      <a href="#services" data-i18n="s6-title">Fine Art Prints</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer-contact">Contact</h4>
+      <a href="https://wa.me/919115137966" target="_blank" rel="noopener noreferrer">+91 91151 37966</a>
+      <a href="mailto:hello@sjpixelpalette.com">hello@sjpixelpalette.com</a>
+      <a href="https://maps.google.com/?q=Ludhiana,Punjab,India" target="_blank" rel="noopener noreferrer">Ludhiana, Punjab, India</a>
+      <p>Available across India &amp; Destinations Worldwide</p>
+      <p style="margin-top:0.8rem;">Mon – Sat: 10:00 AM – 7:00 PM IST</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 SJ Pixel Palette<span>✦</span>All Rights Reserved<span>✦</span>Crafted with Light &amp; Precision</p>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING -->
+<div id="whatsapp-float">
+  <a href="https://wa.me/919115137966" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" title="Chat on WhatsApp">
+    <div class="whatsapp-pulse"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<div id="book-pill">
+  <a href="#booking" class="book-pill-btn" data-i18n="pill-book">✦ Book a Session</a>
+</div>
+
+
+<script>
+/* Mobile performance fix: remove fake cursor on touch screens before main JS animations run. */
+(function () {
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var c = document.getElementById('cursor');
+      var t = document.getElementById('cursor-trail');
+      if (c) c.remove();
+      if (t) t.remove();
+    });
+  }
+})();
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ===== TRANSLATIONS ===== */
+  var i18n = {
+    en: {
+      'tagline': 'Luxury Photography Studio · India',
+      'nav-tagline': 'Fine Art Photography',
+      'nav-home': 'Home', 'nav-portfolio': 'Portfolio', 'nav-services': 'Services',
+      'nav-nature': 'Nature & Wildlife', 'nav-avail': 'Check Dates',
+      'nav-about': 'About', 'nav-book': 'Book Now',
+      'hero-eyebrow': 'SJ Pixel Palette · Est. 2009 · India',
+      'hero-line1': 'WHERE MOMENTS', 'hero-line2': 'BECOME ETERNAL',
+      'hero-sub': 'Luxury Wedding & Fine Art Photography',
+      'hero-cta1': 'View Portfolio', 'hero-cta2': 'Book a Session', 'scroll': 'Scroll',
+      'about-eyebrow': 'About the Artist',
+      'about-title': 'Capturing Stories<br>That Last Forever',
+      'about-p1': 'Every frame I capture carries a heartbeat. I\'m SJ — a visual storyteller based in Punjab, India, with over 15 years of experience translating life\'s most profound moments into timeless imagery. My lens has witnessed love bloom across continents, wildlife breathe in untouched wilderness, stars wheel silently above ancient landscapes.',
+      'about-p2': 'My approach is rooted in stillness — the art of being present before the shutter clicks. Whether it\'s the trembling hands of a bride or the patient wait for a golden hour shaft of light, I believe extraordinary photography lives in the quiet spaces between moments.',
+      'about-p3': 'Trained in both classical and contemporary techniques, I blend cinematic storytelling with documentary authenticity. My work has been featured in international publications and exhibited across galleries in Mumbai, Delhi, and Chandigarh.',
+      'stat1': 'Weddings', 'stat2': 'Countries', 'stat3': 'Years Experience',
+      'serv-eyebrow': 'What We Do', 'serv-title': 'Our Expertise',
+      'serv-desc': 'From the grandeur of a luxury wedding to the silence of a starlit wilderness — every discipline we practice is an art form in itself.',
+      's1-title': 'Luxury Weddings', 's2-title': 'Pre-Wedding Shoots', 's3-title': 'Portrait Sessions',
+      's4-title': 'Fashion & Editorial', 's5-title': 'Corporate Events', 's6-title': 'Fine Art Prints',
+      's1-desc': 'Full-day coverage of your most sacred celebration. From intimate mehendi ceremonies to grand reception nights — we document every heartbeat with cinematic precision.',
+      's2-desc': 'Romantic destination stories before your big day. From Rajasthan\'s golden dunes to Coorg\'s misty hills — we craft visual narratives as unique as your love story.',
+      's3-desc': 'Deeply personal fine art portraits that reveal character and soul. Individual, couple, family, or executive — each session is a collaborative act of visual storytelling.',
+      's4-desc': 'High-concept fashion photography for designers, brands, and publications. Studio and location shoots. Retouching to international magazine standards.',
+      's5-desc': 'Professional, discreet coverage for conferences, product launches, brand activations, and corporate milestones. Delivered with speed, precision, and editorial quality.',
+      's6-desc': 'Museum-quality archival prints. Wildlife, nature, and astrophotography on premium Hahnemühle paper. Limited editions, signed and certified.',
+      'enquire': 'Enquire →',
+      'port-eyebrow': 'Selected Work', 'port-title': 'Portfolio — Love Stories', 'port-sub': 'Every image a chapter · Every chapter a lifetime',
+      'avail-eyebrow': 'Plan Ahead', 'avail-title': 'Check Date Availability',
+      'avail-desc': 'Select your preferred date to instantly see if SJ is available to capture your story. Dates book quickly — especially for wedding season.',
+      'leg-booked': 'Booked', 'leg-avail': 'Available', 'leg-today': 'Today',
+      'avail-select-h': 'Select a Date', 'avail-select-p': 'Click any date on the calendar to instantly check availability for your event.',
+      'avail-cta': 'Request This Date', 'wa-confirm': 'Confirm on WhatsApp',
+      'upcoming': 'Upcoming Booked Dates',
+      'avail-note': 'Peak wedding season (Oct – Feb) fills up 6–8 months in advance. We recommend enquiring early to secure your date.',
+      'nat-eyebrow': 'Beyond the Celebration', 'nat-title': 'Into the Wild<br><em>& the Cosmos</em>',
+      'tab-nature': 'Nature', 'tab-wildlife': 'Wildlife', 'tab-astro': 'Astrophotography',
+      'test-eyebrow': 'Client Stories', 'test-title': 'Words That Stay With Us',
+      'pkg-eyebrow': 'Investment', 'pkg-title': 'Our Packages',
+      'pkg-desc': 'Each package is a starting point. Every vision is unique — contact us for a fully customised proposal.',
+      'pkg-start': 'Starting price · Customisable', 'pkg-sig': 'Our signature · Most requested', 'pkg-ult': 'The ultimate experience',
+      'popular': 'Most Popular', 'pkg-book': 'Book This Package',
+      'book-eyebrow': 'Begin Your Journey', 'book-title': 'Begin Your Story',
+      'book-desc': 'Every great story starts with a single conversation. Share your vision with us and we\'ll craft something extraordinary together.',
+      'f-name': 'Full Name *', 'f-email': 'Email Address *', 'f-phone': 'Phone Number *',
+      'f-type': 'Event Type *', 'f-date': 'Event Date', 'f-loc': 'Event Location',
+      'f-budget': 'Budget Range', 'f-hear': 'How Did You Find Us?', 'f-msg': 'Your Vision & Message',
+      'f-submit': 'Send My Enquiry', 'success-h': 'Thank You for Reaching Out ✦',
+      'success-p': 'We have received your enquiry and will be in touch within 24 hours.',
+      'or-connect': 'Or connect directly', 'wa-chat': 'Chat on WhatsApp', 'email-us': 'hello@sjpixelpalette.com',
+      'footer-sub': 'Luxury Photography Studio · India', 'footer-tagline': '"Where every frame holds a lifetime."',
+      'footer-about': 'About', 'footer-links': 'Quick Links', 'footer-serv': 'Services', 'footer-contact': 'Contact',
+      'pill-book': '✦ Book a Session'
+    },
+    hi: {
+      'tagline': 'लक्ज़री फोटोग्राफी स्टूडियो · भारत',
+      'nav-tagline': 'फाइन आर्ट फोटोग्राफी',
+      'nav-home': 'होम', 'nav-portfolio': 'पोर्टफोलियो', 'nav-services': 'सेवाएं',
+      'nav-nature': 'प्रकृति और वन्यजीव', 'nav-avail': 'तारीख जांचें',
+      'nav-about': 'हमारे बारे में', 'nav-book': 'अभी बुक करें',
+      'hero-eyebrow': 'SJ पिक्सेल पैलेट · स्था. 2009 · भारत',
+      'hero-line1': 'जहाँ पल', 'hero-line2': 'अमर हो जाते हैं',
+      'hero-sub': 'लक्ज़री वेडिंग और फाइन आर्ट फोटोग्राफी',
+      'hero-cta1': 'पोर्टफोलियो देखें', 'hero-cta2': 'सेशन बुक करें', 'scroll': 'स्क्रॉल करें',
+      'about-eyebrow': 'कलाकार के बारे में',
+      'about-title': 'हर कहानी को<br>अमर बनाते हैं',
+      'about-p1': 'मेरे हर फ्रेम में एक दिल की धड़कन है। मैं SJ हूँ — पंजाब, भारत से एक विजुअल स्टोरीटेलर, जो 15 से अधिक वर्षों से जीवन के सबसे गहरे पलों को अमर तस्वीरों में ढाल रहा हूँ।',
+      'about-p2': 'मेरा दृष्टिकोण शांति में निहित है — शटर क्लिक करने से पहले पूरी तरह उपस्थित रहने की कला। चाहे दुल्हन के कांपते हाथ हों या सुनहरी रोशनी का इंतज़ार, असाधारण फोटोग्राफी पलों के बीच के खामोश क्षणों में जीती है।',
+      'about-p3': 'शास्त्रीय और समकालीन तकनीकों में प्रशिक्षित, मैं सिनेमाई कहानी कहने को वृत्तचित्र प्रामाणिकता के साथ जोड़ता हूँ। मेरा काम अंतर्राष्ट्रीय प्रकाशनों में प्रदर्शित हो चुका है।',
+      'stat1': 'शादियाँ', 'stat2': 'देश', 'stat3': 'वर्षों का अनुभव',
+      'serv-eyebrow': 'हम क्या करते हैं', 'serv-title': 'हमारी विशेषज्ञता',
+      'serv-desc': 'लक्ज़री शादी की भव्यता से लेकर तारों भरी रात की शांति तक — हर अनुशासन एक कला है।',
+      's1-title': 'लक्ज़री शादियाँ', 's2-title': 'प्री-वेडिंग शूट', 's3-title': 'पोर्ट्रेट सेशन',
+      's4-title': 'फैशन और एडिटोरियल', 's5-title': 'कॉर्पोरेट इवेंट', 's6-title': 'फाइन आर्ट प्रिंट',
+      's1-desc': 'आपके सबसे पवित्र उत्सव का पूरे दिन का कवरेज। मेहंदी से लेकर रिसेप्शन तक हर पल को सिनेमाई सटीकता से दर्ज करते हैं।',
+      's2-desc': 'आपके बड़े दिन से पहले रोमांटिक कहानियाँ। राजस्थान की सुनहरी रेत से कूर्ग की धुंधली पहाड़ियों तक।',
+      's3-desc': 'गहरे व्यक्तिगत फाइन आर्ट पोर्ट्रेट जो चरित्र और आत्मा को उजागर करते हैं।',
+      's4-desc': 'डिज़ाइनरों, ब्रांड्स और प्रकाशनों के लिए उच्च-अवधारणा फैशन फोटोग्राफी।',
+      's5-desc': 'सम्मेलनों, लॉन्च और कॉर्पोरेट मील के पत्थरों के लिए पेशेवर कवरेज।',
+      's6-desc': 'वन्यजीव, प्रकृति और खगोल फोटोग्राफी के संग्रहालय-गुणवत्ता आर्काइवल प्रिंट।',
+      'enquire': 'पूछताछ करें →',
+      'port-eyebrow': 'चयनित काम', 'port-title': 'पोर्टफोलियो — प्रेम कहानियाँ', 'port-sub': 'हर तस्वीर एक अध्याय · हर अध्याय एक जीवनकाल',
+      'avail-eyebrow': 'आगे की योजना बनाएं', 'avail-title': 'तारीख की उपलब्धता जांचें',
+      'avail-desc': 'अपनी पसंदीदा तारीख चुनें और तुरंत जानें कि SJ आपकी कहानी कैद करने के लिए उपलब्ध हैं या नहीं।',
+      'leg-booked': 'बुक', 'leg-avail': 'उपलब्ध', 'leg-today': 'आज',
+      'avail-select-h': 'तारीख चुनें', 'avail-select-p': 'अपने इवेंट की उपलब्धता तुरंत जानने के लिए कैलेंडर पर कोई तारीख क्लिक करें।',
+      'avail-cta': 'यह तारीख अनुरोध करें', 'wa-confirm': 'WhatsApp पर पुष्टि करें',
+      'upcoming': 'आगामी बुक तारीखें',
+      'avail-note': 'शादी का पीक सीज़न (अक्टूबर – फरवरी) 6-8 महीने पहले भर जाता है। अपनी तारीख सुरक्षित करने के लिए जल्दी पूछताछ करें।',
+      'nat-eyebrow': 'उत्सव से परे', 'nat-title': 'जंगल में<br><em>और ब्रह्मांड में</em>',
+      'tab-nature': 'प्रकृति', 'tab-wildlife': 'वन्यजीव', 'tab-astro': 'खगोल फोटोग्राफी',
+      'test-eyebrow': 'ग्राहक कहानियाँ', 'test-title': 'वो शब्द जो दिल में रहते हैं',
+      'pkg-eyebrow': 'निवेश', 'pkg-title': 'हमारे पैकेज',
+      'pkg-desc': 'हर पैकेज एक शुरुआत है। हर सपना अलग होता है — पूरी तरह अनुकूलित प्रस्ताव के लिए संपर्क करें।',
+      'pkg-start': 'शुरुआती कीमत · अनुकूलनीय', 'pkg-sig': 'हमारा सिग्नेचर · सबसे अनुरोधित', 'pkg-ult': 'सर्वोत्तम अनुभव',
+      'popular': 'सबसे लोकप्रिय', 'pkg-book': 'यह पैकेज बुक करें',
+      'book-eyebrow': 'अपनी यात्रा शुरू करें', 'book-title': 'अपनी कहानी शुरू करें',
+      'book-desc': 'हर महान कहानी एक बातचीत से शुरू होती है। हमारे साथ अपना सपना साझा करें।',
+      'f-name': 'पूरा नाम *', 'f-email': 'ईमेल पता *', 'f-phone': 'फोन नंबर *',
+      'f-type': 'इवेंट प्रकार *', 'f-date': 'इवेंट तारीख', 'f-loc': 'इवेंट स्थान',
+      'f-budget': 'बजट सीमा', 'f-hear': 'आपको हमारे बारे में कैसे पता चला?', 'f-msg': 'आपकी दृष्टि और संदेश',
+      'f-submit': 'पूछताछ भेजें', 'success-h': 'संपर्क करने के लिए धन्यवाद ✦',
+      'success-p': 'हमें आपकी पूछताछ मिल गई है और हम 24 घंटे में संपर्क करेंगे।',
+      'or-connect': 'या सीधे जुड़ें', 'wa-chat': 'WhatsApp पर चैट करें', 'email-us': 'hello@sjpixelpalette.com',
+      'footer-sub': 'लक्ज़री फोटोग्राफी स्टूडियो · भारत', 'footer-tagline': '"जहाँ हर फ्रेम में एक जिंदगी है।"',
+      'footer-about': 'हमारे बारे में', 'footer-links': 'त्वरित लिंक', 'footer-serv': 'सेवाएं', 'footer-contact': 'संपर्क',
+      'pill-book': '✦ सेशन बुक करें'
+    },
+    mr: {
+      'tagline': 'लक्झरी फोटोग्राफी स्टुडिओ · भारत',
+      'nav-tagline': 'फाइन आर्ट फोटोग्राफी',
+      'nav-home': 'मुखपृष्ठ', 'nav-portfolio': 'पोर्टफोलिओ', 'nav-services': 'सेवा',
+      'nav-nature': 'निसर्ग आणि वन्यजीव', 'nav-avail': 'तारीख तपासा',
+      'nav-about': 'आमच्याबद्दल', 'nav-book': 'आता बुक करा',
+      'hero-eyebrow': 'SJ पिक्सेल पॅलेट · स्था. 2009 · भारत',
+      'hero-line1': 'जिथे क्षण', 'hero-line2': 'अमर होतात',
+      'hero-sub': 'लक्झरी विवाह आणि फाइन आर्ट फोटोग्राफी',
+      'hero-cta1': 'पोर्टफोलिओ पहा', 'hero-cta2': 'सेशन बुक करा', 'scroll': 'खाली स्क्रोल करा',
+      'about-eyebrow': 'कलाकाराबद्दल',
+      'about-title': 'चिरकाल टिकणाऱ्या<br>कहाण्या टिपतो',
+      'about-p1': 'माझ्या प्रत्येक फ्रेममध्ये एक हृदयाचा ठोका आहे. मी SJ आहे — पंजाब, भारतातील एक व्हिज्युअल स्टोरीटेलर, जो 15 वर्षांहून अधिक काळ जीवनातील सर्वात खोल क्षणांना अमर प्रतिमांमध्ये रूपांतरित करत आहे.',
+      'about-p2': 'माझा दृष्टिकोन शांततेत रुजलेला आहे — शटर क्लिक करण्यापूर्वी पूर्णपणे उपस्थित राहण्याची कला. असाधारण फोटोग्राफी क्षणांमधील शांत जागांमध्ये राहते.',
+      'about-p3': 'शास्त्रीय आणि समकालीन तंत्रांमध्ये प्रशिक्षित, मी सिनेमॅटिक कथाकथन आणि वृत्तचित्र प्रामाणिकता एकत्र करतो.',
+      'stat1': 'विवाह', 'stat2': 'देश', 'stat3': 'वर्षांचा अनुभव',
+      'serv-eyebrow': 'आम्ही काय करतो', 'serv-title': 'आमची तज्ञता',
+      'serv-desc': 'लक्झरी विवाहाच्या भव्यतेपासून तारकांच्या शांततेपर्यंत — प्रत्येक शिस्त एक कला आहे.',
+      's1-title': 'लक्झरी विवाह', 's2-title': 'प्री-वेडिंग शूट', 's3-title': 'पोर्ट्रेट सेशन',
+      's4-title': 'फॅशन आणि संपादकीय', 's5-title': 'कॉर्पोरेट इव्हेंट', 's6-title': 'फाइन आर्ट प्रिंट',
+      's1-desc': 'तुमच्या सर्वात पवित्र सोहळ्याचे संपूर्ण दिवसाचे कवरेज. मेहंदीपासून रिसेप्शनपर्यंत प्रत्येक क्षण टिपतो.',
+      's2-desc': 'तुमच्या मोठ्या दिवसापूर्वी रोमांटिक कहाण्या. राजस्थानच्या सोनेरी वाळूपासून कूर्गच्या धुक्याळ टेकड्यांपर्यंत.',
+      's3-desc': 'व्यक्तिमत्त्व आणि आत्मा प्रकट करणारे खोल वैयक्तिक फाइन आर्ट पोर्ट्रेट.',
+      's4-desc': 'डिझायनर, ब्रँड आणि प्रकाशनांसाठी उच्च-संकल्पना फॅशन फोटोग्राफी.',
+      's5-desc': 'परिषदा, लॉन्च आणि कॉर्पोरेट मैलाच्या दगडांसाठी व्यावसायिक कवरेज.',
+      's6-desc': 'वन्यजीव, निसर्ग आणि खगोलशास्त्रीय फोटोग्राफीचे संग्रहालय-दर्जाचे प्रिंट.',
+      'enquire': 'चौकशी करा →',
+      'port-eyebrow': 'निवडक काम', 'port-title': 'पोर्टफोलिओ — प्रेम कहाण्या', 'port-sub': 'प्रत्येक प्रतिमा एक अध्याय · प्रत्येक अध्याय एक आयुष्य',
+      'avail-eyebrow': 'आधीच नियोजन करा', 'avail-title': 'तारीख उपलब्धता तपासा',
+      'avail-desc': 'तुमची पसंतीची तारीख निवडा आणि SJ तुमची कहाणी टिपण्यासाठी उपलब्ध आहेत का ते त्वरित जाणा.',
+      'leg-booked': 'बुक', 'leg-avail': 'उपलब्ध', 'leg-today': 'आज',
+      'avail-select-h': 'तारीख निवडा', 'avail-select-p': 'तुमच्या कार्यक्रमाची उपलब्धता त्वरित तपासण्यासाठी कॅलेंडरवर कोणतीही तारीख क्लिक करा.',
+      'avail-cta': 'ही तारीख विनंती करा', 'wa-confirm': 'WhatsApp वर पुष्टी करा',
+      'upcoming': 'आगामी बुक तारखा',
+      'avail-note': 'लग्नाचा पीक सीझन (ऑक्टोबर – फेब्रुवारी) 6-8 महिने आधी भरतो. तुमची तारीख सुरक्षित करण्यासाठी लवकर चौकशी करा.',
+      'nat-eyebrow': 'उत्सवाच्या पलीकडे', 'nat-title': 'जंगलात<br><em>आणि विश्वात</em>',
+      'tab-nature': 'निसर्ग', 'tab-wildlife': 'वन्यजीव', 'tab-astro': 'खगोल फोटोग्राफी',
+      'test-eyebrow': 'ग्राहकांच्या कहाण्या', 'test-title': 'हृदयात राहिलेले शब्द',
+      'pkg-eyebrow': 'गुंतवणूक', 'pkg-title': 'आमचे पॅकेज',
+      'pkg-desc': 'प्रत्येक पॅकेज एक सुरुवात आहे. प्रत्येक स्वप्न अनोखे असते — पूर्णपणे सानुकूलित प्रस्तावासाठी संपर्क करा.',
+      'pkg-start': 'सुरुवातीची किंमत · सानुकूलनीय', 'pkg-sig': 'आमची सिग्नेचर · सर्वाधिक विनंती', 'pkg-ult': 'सर्वोत्तम अनुभव',
+      'popular': 'सर्वाधिक लोकप्रिय', 'pkg-book': 'हे पॅकेज बुक करा',
+      'book-eyebrow': 'तुमची यात्रा सुरू करा', 'book-title': 'तुमची कहाणी सुरू करा',
+      'book-desc': 'प्रत्येक महान कहाणी एका संभाषणाने सुरू होते. तुमचे स्वप्न आमच्याशी शेअर करा.',
+      'f-name': 'पूर्ण नाव *', 'f-email': 'ईमेल पत्ता *', 'f-phone': 'फोन नंबर *',
+      'f-type': 'कार्यक्रमाचा प्रकार *', 'f-date': 'कार्यक्रमाची तारीख', 'f-loc': 'कार्यक्रमाचे ठिकाण',
+      'f-budget': 'बजेट श्रेणी', 'f-hear': 'तुम्हाला आमच्याबद्दल कसे समजले?', 'f-msg': 'तुमची दृष्टी आणि संदेश',
+      'f-submit': 'चौकशी पाठवा', 'success-h': 'संपर्क केल्याबद्दल धन्यवाद ✦',
+      'success-p': 'आम्हाला तुमची चौकशी मिळाली आहे आणि आम्ही 24 तासांत संपर्क करू.',
+      'or-connect': 'किंवा थेट जोडा', 'wa-chat': 'WhatsApp वर चॅट करा', 'email-us': 'hello@sjpixelpalette.com',
+      'footer-sub': 'लक्झरी फोटोग्राफी स्टुडिओ · भारत', 'footer-tagline': '"जिथे प्रत्येक फ्रेममध्ये एक आयुष्य आहे."',
+      'footer-about': 'आमच्याबद्दल', 'footer-links': 'जलद दुवे', 'footer-serv': 'सेवा', 'footer-contact': 'संपर्क',
+      'pill-book': '✦ सेशन बुक करा'
+    },
+    pa: {
+      'tagline': 'ਲਗਜ਼ਰੀ ਫੋਟੋਗ੍ਰਾਫੀ ਸਟੂਡੀਓ · ਭਾਰਤ',
+      'nav-tagline': 'ਫਾਈਨ ਆਰਟ ਫੋਟੋਗ੍ਰਾਫੀ',
+      'nav-home': 'ਹੋਮ', 'nav-portfolio': 'ਪੋਰਟਫੋਲੀਓ', 'nav-services': 'ਸੇਵਾਵਾਂ',
+      'nav-nature': 'ਕੁਦਰਤ ਅਤੇ ਜੰਗਲੀ ਜੀਵਨ', 'nav-avail': 'ਤਾਰੀਖ਼ ਜਾਂਚੋ',
+      'nav-about': 'ਸਾਡੇ ਬਾਰੇ', 'nav-book': 'ਹੁਣੇ ਬੁੱਕ ਕਰੋ',
+      'hero-eyebrow': 'SJ ਪਿਕਸਲ ਪੈਲੇਟ · ਸਥਾ. 2009 · ਭਾਰਤ',
+      'hero-line1': 'ਜਿੱਥੇ ਪਲ', 'hero-line2': 'ਅਮਰ ਹੋ ਜਾਂਦੇ ਹਨ',
+      'hero-sub': 'ਲਗਜ਼ਰੀ ਵਿਆਹ ਅਤੇ ਫਾਈਨ ਆਰਟ ਫੋਟੋਗ੍ਰਾਫੀ',
+      'hero-cta1': 'ਪੋਰਟਫੋਲੀਓ ਵੇਖੋ', 'hero-cta2': 'ਸੈਸ਼ਨ ਬੁੱਕ ਕਰੋ', 'scroll': 'ਹੇਠਾਂ ਸਕ੍ਰੋਲ ਕਰੋ',
+      'about-eyebrow': 'ਕਲਾਕਾਰ ਬਾਰੇ',
+      'about-title': 'ਉਹ ਕਹਾਣੀਆਂ ਜੋ<br>ਹਮੇਸ਼ਾ ਰਹਿੰਦੀਆਂ ਹਨ',
+      'about-p1': 'ਮੇਰੇ ਹਰ ਫ੍ਰੇਮ ਵਿੱਚ ਇੱਕ ਦਿਲ ਦੀ ਧੜਕਣ ਹੈ। ਮੈਂ SJ ਹਾਂ — ਪੰਜਾਬ, ਭਾਰਤ ਤੋਂ ਇੱਕ ਵਿਜ਼ੂਅਲ ਸਟੋਰੀਟੈਲਰ, ਜੋ 15 ਸਾਲਾਂ ਤੋਂ ਵੱਧ ਸਮੇਂ ਤੋਂ ਜ਼ਿੰਦਗੀ ਦੇ ਡੂੰਘੇ ਪਲਾਂ ਨੂੰ ਅਮਰ ਤਸਵੀਰਾਂ ਵਿੱਚ ਬਦਲ ਰਿਹਾ ਹੈ।',
+      'about-p2': 'ਮੇਰੀ ਪਹੁੰਚ ਸ਼ਾਂਤੀ ਵਿੱਚ ਹੈ — ਸ਼ਟਰ ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਮੌਜੂਦ ਰਹਿਣ ਦੀ ਕਲਾ। ਅਸਾਧਾਰਣ ਫੋਟੋਗ੍ਰਾਫੀ ਪਲਾਂ ਵਿਚਕਾਰ ਦੀਆਂ ਚੁੱਪ ਥਾਂਵਾਂ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।',
+      'about-p3': 'ਕਲਾਸੀਕਲ ਅਤੇ ਸਮਕਾਲੀ ਤਕਨੀਕਾਂ ਵਿੱਚ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ, ਮੈਂ ਸਿਨੇਮਾਈ ਕਹਾਣੀ ਕਹਿਣ ਨੂੰ ਦਸਤਾਵੇਜ਼ੀ ਪ੍ਰਮਾਣਿਕਤਾ ਨਾਲ ਜੋੜਦਾ ਹਾਂ।',
+      'stat1': 'ਵਿਆਹ', 'stat2': 'ਦੇਸ਼', 'stat3': 'ਸਾਲਾਂ ਦਾ ਤਜ਼ਰਬਾ',
+      'serv-eyebrow': 'ਅਸੀਂ ਕੀ ਕਰਦੇ ਹਾਂ', 'serv-title': 'ਸਾਡੀ ਮੁਹਾਰਤ',
+      'serv-desc': 'ਲਗਜ਼ਰੀ ਵਿਆਹ ਦੀ ਸ਼ਾਨ ਤੋਂ ਤਾਰਿਆਂ ਦੀ ਸ਼ਾਂਤੀ ਤੱਕ — ਹਰ ਅਨੁਸ਼ਾਸਨ ਇੱਕ ਕਲਾ ਹੈ।',
+      's1-title': 'ਲਗਜ਼ਰੀ ਵਿਆਹ', 's2-title': 'ਪ੍ਰੀ-ਵੈਡਿੰਗ ਸ਼ੂਟ', 's3-title': 'ਪੋਰਟਰੇਟ ਸੈਸ਼ਨ',
+      's4-title': 'ਫੈਸ਼ਨ ਅਤੇ ਸੰਪਾਦਕੀ', 's5-title': 'ਕਾਰਪੋਰੇਟ ਇਵੈਂਟ', 's6-title': 'ਫਾਈਨ ਆਰਟ ਪ੍ਰਿੰਟ',
+      's1-desc': 'ਤੁਹਾਡੇ ਸਭ ਤੋਂ ਪਵਿੱਤਰ ਜਸ਼ਨ ਦਾ ਪੂਰੇ ਦਿਨ ਦਾ ਕਵਰੇਜ। ਮਹਿੰਦੀ ਤੋਂ ਰਿਸੈਪਸ਼ਨ ਤੱਕ ਹਰ ਪਲ ਕੈਦ ਕਰਦੇ ਹਾਂ।',
+      's2-desc': 'ਤੁਹਾਡੇ ਵੱਡੇ ਦਿਨ ਤੋਂ ਪਹਿਲਾਂ ਰੋਮਾਂਟਿਕ ਕਹਾਣੀਆਂ। ਰਾਜਸਥਾਨ ਦੀਆਂ ਸੁਨਹਿਰੀ ਰੇਤਾਂ ਤੋਂ ਕੂਰਗ ਦੀਆਂ ਧੁੰਦ ਭਰੀਆਂ ਪਹਾੜੀਆਂ ਤੱਕ।',
+      's3-desc': 'ਡੂੰਘੇ ਨਿੱਜੀ ਫਾਈਨ ਆਰਟ ਪੋਰਟਰੇਟ ਜੋ ਸ਼ਖਸੀਅਤ ਅਤੇ ਆਤਮਾ ਨੂੰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦੇ ਹਨ।',
+      's4-desc': 'ਡਿਜ਼ਾਈਨਰਾਂ, ਬ੍ਰਾਂਡਾਂ ਅਤੇ ਪ੍ਰਕਾਸ਼ਨਾਂ ਲਈ ਉੱਚ-ਸੰਕਲਪ ਫੈਸ਼ਨ ਫੋਟੋਗ੍ਰਾਫੀ।',
+      's5-desc': 'ਕਾਨਫਰੰਸਾਂ, ਲਾਂਚ ਅਤੇ ਕਾਰਪੋਰੇਟ ਮੀਲ ਦੇ ਪੱਥਰਾਂ ਲਈ ਪੇਸ਼ੇਵਰ ਕਵਰੇਜ।',
+      's6-desc': 'ਜੰਗਲੀ ਜੀਵਨ, ਕੁਦਰਤ ਅਤੇ ਖਗੋਲ ਫੋਟੋਗ੍ਰਾਫੀ ਦੇ ਮਿਊਜ਼ੀਅਮ-ਗੁਣਵੱਤਾ ਪ੍ਰਿੰਟ।',
+      'enquire': 'ਪੁੱਛ-ਗਿੱਛ ਕਰੋ →',
+      'port-eyebrow': 'ਚੁਣੇ ਕੰਮ', 'port-title': 'ਪੋਰਟਫੋਲੀਓ — ਪ੍ਰੇਮ ਕਹਾਣੀਆਂ', 'port-sub': 'ਹਰ ਤਸਵੀਰ ਇੱਕ ਅਧਿਆਏ · ਹਰ ਅਧਿਆਏ ਇੱਕ ਜ਼ਿੰਦਗੀ',
+      'avail-eyebrow': 'ਅੱਗੇ ਦੀ ਯੋਜਨਾ ਬਣਾਓ', 'avail-title': 'ਤਾਰੀਖ਼ ਦੀ ਉਪਲਬਧਤਾ ਜਾਂਚੋ',
+      'avail-desc': 'ਆਪਣੀ ਪਸੰਦੀਦਾ ਤਾਰੀਖ਼ ਚੁਣੋ ਅਤੇ ਤੁਰੰਤ ਜਾਣੋ ਕਿ SJ ਤੁਹਾਡੀ ਕਹਾਣੀ ਕੈਦ ਕਰਨ ਲਈ ਉਪਲਬਧ ਹਨ ਜਾਂ ਨਹੀਂ।',
+      'leg-booked': 'ਬੁੱਕ', 'leg-avail': 'ਉਪਲਬਧ', 'leg-today': 'ਅੱਜ',
+      'avail-select-h': 'ਤਾਰੀਖ਼ ਚੁਣੋ', 'avail-select-p': 'ਆਪਣੇ ਇਵੈਂਟ ਦੀ ਉਪਲਬਧਤਾ ਤੁਰੰਤ ਜਾਂਚਣ ਲਈ ਕੈਲੰਡਰ ਤੇ ਕੋਈ ਤਾਰੀਖ਼ ਕਲਿੱਕ ਕਰੋ।',
+      'avail-cta': 'ਇਹ ਤਾਰੀਖ਼ ਬੇਨਤੀ ਕਰੋ', 'wa-confirm': 'WhatsApp ਤੇ ਪੁਸ਼ਟੀ ਕਰੋ',
+      'upcoming': 'ਆਉਣ ਵਾਲੀਆਂ ਬੁੱਕ ਤਾਰੀਖਾਂ',
+      'avail-note': 'ਵਿਆਹ ਦਾ ਪੀਕ ਸੀਜ਼ਨ (ਅਕਤੂਬਰ – ਫਰਵਰੀ) 6-8 ਮਹੀਨੇ ਪਹਿਲਾਂ ਭਰ ਜਾਂਦਾ ਹੈ। ਆਪਣੀ ਤਾਰੀਖ਼ ਸੁਰੱਖਿਅਤ ਕਰਨ ਲਈ ਜਲਦੀ ਪੁੱਛ-ਗਿੱਛ ਕਰੋ।',
+      'nat-eyebrow': 'ਜਸ਼ਨ ਤੋਂ ਪਰੇ', 'nat-title': 'ਜੰਗਲ ਵਿੱਚ<br><em>ਅਤੇ ਬ੍ਰਹਿਮੰਡ ਵਿੱਚ</em>',
+      'tab-nature': 'ਕੁਦਰਤ', 'tab-wildlife': 'ਜੰਗਲੀ ਜੀਵਨ', 'tab-astro': 'ਖਗੋਲ ਫੋਟੋਗ੍ਰਾਫੀ',
+      'test-eyebrow': 'ਗਾਹਕਾਂ ਦੀਆਂ ਕਹਾਣੀਆਂ', 'test-title': 'ਉਹ ਸ਼ਬਦ ਜੋ ਦਿਲ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ',
+      'pkg-eyebrow': 'ਨਿਵੇਸ਼', 'pkg-title': 'ਸਾਡੇ ਪੈਕੇਜ',
+      'pkg-desc': 'ਹਰ ਪੈਕੇਜ ਇੱਕ ਸ਼ੁਰੂਆਤ ਹੈ। ਹਰ ਸੁਪਨਾ ਵੱਖਰਾ ਹੁੰਦਾ ਹੈ — ਪੂਰੀ ਤਰ੍ਹਾਂ ਅਨੁਕੂਲਿਤ ਪ੍ਰਸਤਾਵ ਲਈ ਸੰਪਰਕ ਕਰੋ।',
+      'pkg-start': 'ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ · ਅਨੁਕੂਲਨਯੋਗ', 'pkg-sig': 'ਸਾਡਾ ਸਿਗਨੇਚਰ · ਸਭ ਤੋਂ ਵੱਧ ਬੇਨਤੀ', 'pkg-ult': 'ਸਰਵੋਤਮ ਤਜ਼ਰਬਾ',
+      'popular': 'ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਸਿੱਧ', 'pkg-book': 'ਇਹ ਪੈਕੇਜ ਬੁੱਕ ਕਰੋ',
+      'book-eyebrow': 'ਆਪਣੀ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰੋ', 'book-title': 'ਆਪਣੀ ਕਹਾਣੀ ਸ਼ੁਰੂ ਕਰੋ',
+      'book-desc': 'ਹਰ ਮਹਾਨ ਕਹਾਣੀ ਇੱਕ ਗੱਲਬਾਤ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਆਪਣਾ ਸੁਪਨਾ ਸਾਡੇ ਨਾਲ ਸਾਂਝਾ ਕਰੋ।',
+      'f-name': 'ਪੂਰਾ ਨਾਮ *', 'f-email': 'ਈਮੇਲ ਪਤਾ *', 'f-phone': 'ਫ਼ੋਨ ਨੰਬਰ *',
+      'f-type': 'ਇਵੈਂਟ ਦੀ ਕਿਸਮ *', 'f-date': 'ਇਵੈਂਟ ਦੀ ਤਾਰੀਖ਼', 'f-loc': 'ਇਵੈਂਟ ਦੀ ਥਾਂ',
+      'f-budget': 'ਬਜਟ ਸੀਮਾ', 'f-hear': 'ਤੁਹਾਨੂੰ ਸਾਡੇ ਬਾਰੇ ਕਿਵੇਂ ਪਤਾ ਲੱਗਾ?', 'f-msg': 'ਤੁਹਾਡੀ ਦ੍ਰਿਸ਼ਟੀ ਅਤੇ ਸੁਨੇਹਾ',
+      'f-submit': 'ਪੁੱਛ-ਗਿੱਛ ਭੇਜੋ', 'success-h': 'ਸੰਪਰਕ ਕਰਨ ਲਈ ਧੰਨਵਾਦ ✦',
+      'success-p': 'ਸਾਨੂੰ ਤੁਹਾਡੀ ਪੁੱਛ-ਗਿੱਛ ਮਿਲ ਗਈ ਹੈ ਅਤੇ ਅਸੀਂ 24 ਘੰਟਿਆਂ ਵਿੱਚ ਸੰਪਰਕ ਕਰਾਂਗੇ।',
+      'or-connect': 'ਜਾਂ ਸਿੱਧਾ ਜੁੜੋ', 'wa-chat': 'WhatsApp ਤੇ ਚੈਟ ਕਰੋ', 'email-us': 'hello@sjpixelpalette.com',
+      'footer-sub': 'ਲਗਜ਼ਰੀ ਫੋਟੋਗ੍ਰਾਫੀ ਸਟੂਡੀਓ · ਭਾਰਤ', 'footer-tagline': '"ਜਿੱਥੇ ਹਰ ਫ੍ਰੇਮ ਵਿੱਚ ਇੱਕ ਜ਼ਿੰਦਗੀ ਹੈ।"',
+      'footer-about': 'ਸਾਡੇ ਬਾਰੇ', 'footer-links': 'ਤੁਰੰਤ ਲਿੰਕ', 'footer-serv': 'ਸੇਵਾਵਾਂ', 'footer-contact': 'ਸੰਪਰਕ',
+      'pill-book': '✦ ਸੈਸ਼ਨ ਬੁੱਕ ਕਰੋ'
+    }
+  };
+
+  var currentLang = 'en';
+
+  function applyLang(lang) {
+    currentLang = lang;
+    var t = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        el.innerHTML = t[key];
+      }
+    });
+    // Update all lang buttons
+    document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+    document.documentElement.lang = lang;
+  }
+
+  document.querySelectorAll('.lang-btn, .mobile-lang-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      applyLang(btn.getAttribute('data-lang'));
+    });
+  });
+
+  /* ===== LOADING ===== */
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      var ls = document.getElementById('loading-screen');
+      ls.classList.add('hidden');
+      document.body.classList.remove('loading');
+      var heroEls = document.querySelectorAll('.hero-eyebrow, .hero-title, .hero-subtitle, .hero-ctas');
+      heroEls.forEach(function(el, i) {
+        el.style.animationDelay = (0.2 + i * 0.25) + 's';
+        el.classList.add('hero-animate');
+      });
+    }, 2400);
+  });
+
+  /* ===== CURSOR ===== */
+  var cursor = document.getElementById('cursor');
+  var trail = document.getElementById('cursor-trail');
+  var mouseX = 0, mouseY = 0, trailX = 0, trailY = 0;
+  document.addEventListener('mousemove', function(e) {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+  });
+  (function animateTrail() {
+    trailX += (mouseX - trailX) * 0.18;
+    trailY += (mouseY - trailY) * 0.18;
+    trail.style.left = trailX + 'px'; trail.style.top = trailY + 'px';
+    requestAnimationFrame(animateTrail);
+  })();
+  document.querySelectorAll('a, button, .masonry-item, .service-card, .package-card, .cal-cell').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; cursor.style.opacity = '0.5'; });
+    el.addEventListener('mouseleave', function() { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursor.style.opacity = '1'; });
+  });
+
+  /* ===== NAVBAR ===== */
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll', function() {
+    var pos = window.scrollY + 140;
+    sections.forEach(function(s) {
+      if (pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight) {
+        navLinks.forEach(function(l) { l.classList.remove('active'); });
+        var a = document.querySelector('.nav-links a[href="#' + s.id + '"]');
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { passive: true });
+
+  /* ===== MOBILE MENU ===== */
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMobileMenu() {
+    hamburger.classList.remove('open'); mobileMenu.classList.remove('open'); document.body.style.overflow = '';
+  }
+  document.getElementById('mobile-close').addEventListener('click', closeMobileMenu);
+  document.querySelectorAll('.mobile-link').forEach(function(l) { l.addEventListener('click', closeMobileMenu); });
+
+  /* ===== PARALLAX ===== */
+  var heroBg = document.getElementById('heroBg');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY < window.innerHeight * 1.5) heroBg.style.transform = 'translateY(' + (window.scrollY * 0.4) + 'px)';
+  }, { passive: true });
+
+  /* ===== FADE UPS ===== */
+  var fadeEls = document.querySelectorAll('.fade-up');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(function(el) { observer.observe(el); });
+
+  /* ===== STATS ===== */
+  var statNumbers = document.querySelectorAll('.stat-number[data-target]');
+  var statsObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var el = e.target, target = parseInt(el.getAttribute('data-target')), start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / 1800, 1), ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(ease * target);
+          if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+        }
+        requestAnimationFrame(step);
+        statsObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNumbers.forEach(function(el) { statsObs.observe(el); });
+
+  /* ===== 3D TILT ===== */
+  document.querySelectorAll('[data-tilt]').forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var r = card.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      var rx = ((y - r.height / 2) / (r.height / 2)) * -10;
+      var ry = ((x - r.width / 2) / (r.width / 2)) * 10;
+      card.style.transform = 'perspective(800px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateZ(8px)';
+      card.style.transition = 'transform 0.1s';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateZ(0)';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.4,0,0.2,1)';
+    });
+  });
+
+  /* ===== MAGNETIC BTNS ===== */
+  document.querySelectorAll('.magnetic-btn').forEach(function(btn) {
+    btn.addEventListener('mousemove', function(e) {
+      var r = btn.getBoundingClientRect();
+      btn.style.transform = 'translate(' + ((e.clientX - r.left - r.width/2) * 0.18) + 'px,' + ((e.clientY - r.top - r.height/2) * 0.18) + 'px)';
+      btn.style.transition = 'transform 0.15s';
+    });
+    btn.addEventListener('mouseleave', function() {
+      btn.style.transform = 'translate(0,0)'; btn.style.transition = 'transform 0.4s cubic-bezier(0.4,0,0.2,1)';
+    });
+  });
+
+  /* ===== LIGHTBOX ===== */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var galleryImgs = [];
+  var curIdx = 0;
+  document.querySelectorAll('.masonry-item').forEach(function(item, idx) {
+    var img = item.querySelector('img');
+    galleryImgs.push({ src: img.src, alt: img.alt });
+    item.addEventListener('click', function() { curIdx = idx; openLightbox(idx); });
+  });
+  function openLightbox(idx) { lightboxImg.src = galleryImgs[idx].src; lightboxImg.alt = galleryImgs[idx].alt; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lightboxPrev').addEventListener('click', function() { curIdx = (curIdx - 1 + galleryImgs.length) % galleryImgs.length; lightboxImg.src = galleryImgs[curIdx].src; });
+  document.getElementById('lightboxNext').addEventListener('click', function() { curIdx = (curIdx + 1) % galleryImgs.length; lightboxImg.src = galleryImgs[curIdx].src; });
+  document.addEventListener('keydown', function(e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') { curIdx = (curIdx - 1 + galleryImgs.length) % galleryImgs.length; lightboxImg.src = galleryImgs[curIdx].src; }
+    if (e.key === 'ArrowRight') { curIdx = (curIdx + 1) % galleryImgs.length; lightboxImg.src = galleryImgs[curIdx].src; }
+  });
+
+  /* ===== NATURE TABS ===== */
+  document.querySelectorAll('.nature-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.nature-tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.nature-panel').forEach(function(p) { p.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById(tab.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  /* ===== DATE AVAILABILITY CALENDAR ===== */
+  var today = new Date();
+  var calYear = today.getFullYear();
+  var calMonth = today.getMonth();
+
+  // Pre-defined booked dates (YYYY-M-D format — 0-indexed month)
+  var bookedDates = [
+    { y: today.getFullYear(), m: today.getMonth(), d: today.getDate() + 3, event: 'Wedding · Chandigarh' },
+    { y: today.getFullYear(), m: today.getMonth(), d: today.getDate() + 7, event: 'Pre-Wedding · Shimla' },
+    { y: today.getFullYear(), m: today.getMonth(), d: today.getDate() + 12, event: 'Wedding · Ludhiana' },
+    { y: today.getFullYear(), m: today.getMonth() + 1, d: 4, event: 'Portrait Session · Amritsar' },
+    { y: today.getFullYear(), m: today.getMonth() + 1, d: 11, event: 'Wedding · Delhi' },
+    { y: today.getFullYear(), m: today.getMonth() + 1, d: 18, event: 'Fashion Shoot · Mumbai' },
+    { y: today.getFullYear(), m: today.getMonth() + 1, d: 22, event: 'Wedding · Jaipur' },
+    { y: today.getFullYear(), m: today.getMonth() + 2, d: 2, event: 'Corporate Event · Bangalore' },
+    { y: today.getFullYear(), m: today.getMonth() + 2, d: 9, event: 'Wedding · Udaipur' },
+    { y: today.getFullYear(), m: today.getMonth() + 2, d: 16, event: 'Pre-Wedding · Coorg' },
+  ];
+
+  function isBooked(y, m, d) {
+    return bookedDates.find(function(b) { return b.y === y && b.m === m && b.d === d; });
+  }
+
+  var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function renderCalendar() {
+    var label = document.getElementById('calMonthLabel');
+    var grid = document.getElementById('calGrid');
+    label.textContent = monthNames[calMonth] + ' ' + calYear;
+    grid.innerHTML = '';
+    var firstDay = new Date(calYear, calMonth, 1).getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    for (var i = 0; i < firstDay; i++) {
+      var blank = document.createElement('div');
+      blank.className = 'cal-cell empty';
+      grid.appendChild(blank);
+    }
+    for (var d = 1; d <= daysInMonth; d++) {
+      var cell = document.createElement('div');
+      var isToday = d === today.getDate() && calMonth === today.getMonth() && calYear === today.getFullYear();
+      var isPast = new Date(calYear, calMonth, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      var booked = isBooked(calYear, calMonth, d);
+      cell.className = 'cal-cell';
+      if (isPast) cell.classList.add('past');
+      else if (booked) cell.classList.add('booked');
+      else cell.classList.add('available');
+      if (isToday) cell.classList.add('today');
+      cell.textContent = d;
+      (function(day, bookedInfo, past) {
+        if (!past) {
+          cell.addEventListener('click', function() {
+            document.querySelectorAll('.cal-cell.selected').forEach(function(c) { c.classList.remove('selected'); });
+            cell.classList.add('selected');
+            showAvailResult(calYear, calMonth, day, bookedInfo);
+          });
+        }
+      })(d, booked, isPast);
+      grid.appendChild(cell);
+    }
+    renderBookedList();
+  }
+
+  function showAvailResult(y, m, d, booked) {
+    var box = document.getElementById('availResult');
+    var cta = document.getElementById('availCta');
+    var dateStr = monthNames[m] + ' ' + d + ', ' + y;
+    var t = i18n[currentLang];
+    if (booked) {
+      box.innerHTML = '<h4>' + dateStr + '</h4><p><span class="status-booked">✦ ' + (currentLang === 'en' ? 'This date is already booked' : currentLang === 'hi' ? 'यह तारीख पहले से बुक है' : currentLang === 'mr' ? 'ही तारीख आधीच बुक आहे' : 'ਇਹ ਤਾਰੀਖ਼ ਪਹਿਲਾਂ ਤੋਂ ਬੁੱਕ ਹੈ') + '</span><br><br>' + (currentLang === 'en' ? 'We have an existing commitment: ' : currentLang === 'hi' ? 'मौजूदा प्रतिबद्धता: ' : currentLang === 'mr' ? 'विद्यमान वचनबद्धता: ' : 'ਮੌਜੂਦਾ ਵਚਨਬੱਧਤਾ: ') + booked.event + '. ' + (currentLang === 'en' ? 'Please select a different date or contact us to discuss alternatives.' : currentLang === 'hi' ? 'कृपया कोई अन्य तारीख चुनें या विकल्पों के लिए हमसे संपर्क करें।' : currentLang === 'mr' ? 'कृपया वेगळी तारीख निवडा किंवा पर्यायांसाठी आमच्याशी संपर्क करा.' : 'ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਤਾਰੀਖ਼ ਚੁਣੋ ਜਾਂ ਵਿਕਲਪਾਂ ਲਈ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।') + '</p>';
+      cta.style.display = 'flex';
+      cta.querySelector('.btn-gold span').textContent = currentLang === 'en' ? 'Check Nearby Dates' : currentLang === 'hi' ? 'आसपास की तारीखें' : currentLang === 'mr' ? 'जवळच्या तारखा' : 'ਨੇੜੇ ਦੀਆਂ ਤਾਰੀਖਾਂ';
+    } else {
+      box.innerHTML = '<h4>' + dateStr + '</h4><p><span class="status-avail">✦ ' + (currentLang === 'en' ? 'Available!' : currentLang === 'hi' ? 'उपलब्ध!' : currentLang === 'mr' ? 'उपलब्ध!' : 'ਉਪਲਬਧ!') + '</span><br><br>' + (currentLang === 'en' ? 'SJ is available on this date. Book now to secure your slot — dates fill up quickly during peak season.' : currentLang === 'hi' ? 'SJ इस तारीख को उपलब्ध हैं। अभी बुक करें — पीक सीजन में तारीखें जल्दी भर जाती हैं।' : currentLang === 'mr' ? 'SJ या तारखेला उपलब्ध आहेत. आत्ताच बुक करा — पीक सीझनमध्ये तारखा लवकर भरतात.' : 'SJ ਇਸ ਤਾਰੀਖ਼ ਨੂੰ ਉਪਲਬਧ ਹਨ। ਹੁਣੇ ਬੁੱਕ ਕਰੋ — ਪੀਕ ਸੀਜ਼ਨ ਵਿੱਚ ਤਾਰੀਖਾਂ ਜਲਦੀ ਭਰ ਜਾਂਦੀਆਂ ਹਨ।') + '</p>';
+      cta.style.display = 'flex';
+      cta.querySelector('.btn-gold span').textContent = t['avail-cta'] || 'Request This Date';
+    }
+    // Pre-fill booking form date
+    var dateInput = document.getElementById('feventdate');
+    if (dateInput) {
+      var mm = String(m + 1).padStart(2, '0');
+      var dd = String(d).padStart(2, '0');
+      dateInput.value = y + '-' + mm + '-' + dd;
+      dateInput.classList.add('has-value');
+    }
+  }
+
+  function renderBookedList() {
+    var list = document.getElementById('bookedList');
+    list.innerHTML = '';
+    var upcoming = bookedDates.filter(function(b) {
+      return new Date(b.y, b.m, b.d) >= today;
+    }).sort(function(a, b) {
+      return new Date(a.y, a.m, a.d) - new Date(b.y, b.m, b.d);
+    }).slice(0, 5);
+    upcoming.forEach(function(b) {
+      var li = document.createElement('li');
+      li.textContent = monthNames[b.m].substring(0, 3) + ' ' + b.d + ', ' + b.y + ' — ' + b.event;
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('calPrev').addEventListener('click', function() {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar();
+  });
+  document.getElementById('calNext').addEventListener('click', function() {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
+  });
+  renderCalendar();
+
+  /* ===== STAR CANVAS ===== */
+  var canvas = document.getElementById('starCanvas');
+  var ctx = canvas.getContext('2d');
+  var stars = [];
+  function resizeCanvas() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  function createStars() {
+    stars = [];
+    var count = Math.floor((canvas.width * canvas.height) / 3000);
+    for (var i = 0; i < count; i++) stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.4, speed: Math.random()*0.008+0.002, phase: Math.random()*Math.PI*2 });
+  }
+  function drawStars(time) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(function(s) {
+      var op = 0.3 + 0.7 * ((Math.sin(time * s.speed + s.phase) + 1) / 2);
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,' + op + ')'; ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  resizeCanvas(); createStars(); requestAnimationFrame(drawStars);
+  window.addEventListener('resize', function() { resizeCanvas(); createStars(); });
+
+  /* ===== FORM ===== */
+  var form = document.getElementById('bookingForm');
+  var formSuccess = document.getElementById('formSuccess');
+  ['feventtype','fbudget','fhear','feventdate'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', function() { this.value ? this.classList.add('has-value') : this.classList.remove('has-value'); });
+  });
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var valid = true;
+    var fname = document.getElementById('fname'), femail = document.getElementById('femail');
+    var fphone = document.getElementById('fphone'), feventtype = document.getElementById('feventtype');
+    [fname, femail, fphone, feventtype].forEach(function(el) { el.style.borderBottomColor = ''; });
+    if (!fname.value.trim()) { fname.style.borderBottomColor = '#c0392b'; valid = false; }
+    if (!femail.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(femail.value)) { femail.style.borderBottomColor = '#c0392b'; valid = false; }
+    if (!fphone.value.trim() || fphone.value.replace(/\s/g,'').length < 10) { fphone.style.borderBottomColor = '#c0392b'; valid = false; }
+    if (!feventtype.value) { feventtype.style.borderBottomColor = '#c0392b'; valid = false; }
+    if (!valid) return;
+    var btn = form.querySelector('.btn-submit');
+    btn.textContent = '...'; btn.disabled = true;
+    setTimeout(function() {
+      formSuccess.style.display = 'block'; form.reset(); btn.textContent = i18n[currentLang]['f-submit'] || 'Send My Enquiry'; btn.disabled = false;
+      ['feventtype','fbudget','fhear'].forEach(function(id) { var el = document.getElementById(id); if (el) el.classList.remove('has-value'); });
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1200);
+  });
+
+  /* ===== SMOOTH SCROLL ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  /* ===== BOOK PILL ===== */
+  var bookPill = document.getElementById('book-pill');
+  if (window.innerWidth > 900) {
+    bookPill.style.transition = 'opacity 0.4s';
+    window.addEventListener('scroll', function() {
+      bookPill.style.opacity = window.scrollY > 300 ? '1' : '0';
+    }, { passive: true });
+  }
+
+})();
+</script>
+</body>
+</html>
